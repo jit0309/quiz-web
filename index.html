@@ -297,7 +297,7 @@
       </div>
 
       <div class="ranking-label">🏆 <span id="resultRankTitle">이 시험 랭킹</span></div>
-      <div class="ranking-sub">동일 계정 최고 점수만 표시</div>
+      <div class="ranking-sub">시험별 최고 기록 기준 · 푼 문제가 많은 순, 같으면 정답률 순 (상위 100명)</div>
       <div id="resultRankingArea"><div class="rank-loading">랭킹 불러오는 중…</div></div>
 
       <button class="review-toggle-btn" onclick="toggleReview()">📋 문제 리뷰 펼치기 ▾</button>
@@ -319,7 +319,7 @@
   <div id="screen-ranking" class="screen">
     <div class="card">
       <div class="ranking-label">🏆 전체 랭킹</div>
-      <div class="ranking-sub">동일 계정 최고 점수만 표시</div>
+      <div class="ranking-sub">시험별 최고 기록 기준 · 푼 문제가 많은 순, 같으면 정답률 순 (상위 100명)</div>
       <div class="subject-tabs">
         <button class="subject-tab active" id="rankTab-python" onclick="switchRankSubject('python')">🐍 Python</button>
         <button class="subject-tab" id="rankTab-ada" onclick="switchRankSubject('ada')">📊 응용데이터분석</button>
@@ -708,7 +708,23 @@ async function renderRankTable(areaId, examFilter) {
     const key = r.googleId + '_' + r.exam;
     if (!best[key] || parseRate(r.rate) > parseRate(best[key].rate)) best[key] = r;
   });
-  const rows = Object.values(best).sort((a,b) => parseRate(b.rate)-parseRate(a.rate) || Number(b.score)-Number(a.score));
+  const isAll = examFilter === 'all';
+  let rows;
+  if (isAll) {
+    // 전체 보기: 시험별 최고 기록을 합산 → 푼 문제 수(많을수록 상위), 같으면 정답률 순
+    const byUser = {};
+    Object.values(best).forEach(r => {
+      const u = byUser[r.googleId] || (byUser[r.googleId] = { googleId: r.googleId, nickname: '', solved: 0, correct: 0, exams: 0 });
+      u.solved  += Number(r.total) || 0;
+      u.correct += Number(r.score) || 0;
+      u.exams   += 1;
+      u.nickname = r.nickname || r.name || u.nickname;
+    });
+    rows = Object.values(byUser).map(u => ({ ...u, rateNum: u.solved ? Math.round(u.correct / u.solved * 100) : 0 }))
+      .sort((a,b) => b.solved - a.solved || (b.correct / (b.solved || 1)) - (a.correct / (a.solved || 1)) || b.correct - a.correct);
+  } else {
+    rows = Object.values(best).sort((a,b) => parseRate(b.rate)-parseRate(a.rate) || Number(b.score)-Number(a.score));
+  }
 
   if (!rows.length) { area.innerHTML = '<div class="rank-empty">해당 시험 기록이 없어요</div>'; return; }
 
@@ -718,21 +734,20 @@ async function renderRankTable(areaId, examFilter) {
   let html = `<table class="rank-table"><thead><tr>
     <th style="width:36px">#</th>
     <th>이름</th>
-    ${examFilter==='all' ? '<th>시험</th>' : ''}
-    <th>점수</th><th>정답률</th>
+    ${isAll ? '<th>푼 시험</th><th>맞힌 / 푼 문제</th>' : '<th>점수</th>'}
+    <th>정답률</th>
   </tr></thead><tbody>`;
 
-  rows.slice(0,20).forEach((r,i) => {
+  rows.slice(0,100).forEach((r,i) => {
     const isMe = userInfo && r.googleId === userInfo.id;
     const rank = i < 3
       ? `<span class="rank-medal">${medals[i]}</span>`
       : `<span class="rank-num">${i+1}</span>`;
-    const displayRate = parseRate(r.rate); // % 기호 제거 후 숫자만
+    const displayRate = isAll ? r.rateNum : parseRate(r.rate); // % 기호 제거 후 숫자만
     html += `<tr class="${isMe?'me':''}">
       <td>${rank}</td>
       <td>${escHtml(r.nickname||r.name||'익명')}${isMe?' <small style="color:#764ba2">(나)</small>':''}</td>
-      ${examFilter==='all' ? `<td style="font-size:11px;color:#888">${examLabel(r.exam)}</td>` : ''}
-      <td>${r.score} / ${r.total}</td>
+      ${isAll ? `<td style="font-size:12px;color:#888">${r.exams}개</td><td>${r.correct} / ${r.solved}</td>` : `<td>${r.score} / ${r.total}</td>`}
       <td><b style="color:#764ba2">${displayRate}%</b></td>
     </tr>`;
   });
