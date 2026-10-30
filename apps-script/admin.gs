@@ -15,7 +15,11 @@ function doPost(e) {
   const data = JSON.parse(e.postData.contents);
 
   // 관리자 조회 요청
-  if (data.action === 'adminRows') return adminRows_(data);
+  // 예외가 나도 JSON으로 답해야 브라우저가 응답을 읽을 수 있다(오류 페이지는 CORS 헤더가 없다)
+  if (data.action === 'adminRows') {
+    try { return adminRows_(data); }
+    catch (err) { return json_({ status: 'error', message: String(err) }); }
+  }
 
   // 이하 기존 결과 저장 로직 (변경 없음)
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -76,4 +80,26 @@ function adminRows_(data) {
     };
   });
   return json_({ status: 'ok', email: email, rows: rows });
+}
+
+// 랭킹 조회용 (index.html의 fetchRankData가 GET으로 호출).
+// 랭킹 계산에 필요한 열만 돌려주고 이메일은 포함하지 않는다.
+function doGet(e) {
+  const values = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
+  if (values.length < 2) return json_([]);
+  const h = {};
+  values[0].forEach(function (name, i) { h[String(name).trim()] = i; });
+  const rows = values.slice(1)
+    .filter(function (r) { return r[h['시험']] !== '' && r[h['구글ID']] !== ''; })
+    .map(function (r) {
+      return {
+        nickname: r[h['닉네임']],
+        googleId: String(r[h['구글ID']]),
+        exam:     r[h['시험']],
+        score:    r[h['점수']],
+        total:    r[h['총문제']],
+        rate:     r[h['정답률']]
+      };
+    });
+  return json_(rows);
 }

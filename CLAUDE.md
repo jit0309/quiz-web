@@ -7,6 +7,7 @@
 - `data/*.json` — 시험별 문제. 파일명 = 시험 id.
 - `admin.html` — 관리자 통계 페이지(문항별 오답률). 설계는 [PRD_admin.md](PRD_admin.md). Google 로그인 토큰을 Apps Script로 보내 허용 목록 이메일만 집계용 행을 받는다. 순수 로직은 `/*LOGIC-START*/~/*LOGIC-END*/` 구간.
 - `apps-script/admin.gs` — Apps Script 코드의 참고용 사본(실제 코드는 Google 쪽). 수정하면 Apps Script에도 반영·재배포 필요.
+- `vendor/` — highlight.js(11.9.0)와 `vs2015` 테마. 코드 블록 문법 강조용(퀴즈·리뷰·관리자 화면). 외부 CDN 없이 자체 호스팅.
 - `script.js` — 초기 버전의 잔재. `index.html`에서 로드하지 않음. 수정 불필요.
 - 빌드/테스트 없음. 로컬 확인은 정적 서버로 `index.html`을 열면 됨(`fetch`가 필요해서 `file://`은 불가).
 
@@ -35,7 +36,7 @@ image         (선택) base64 data URI — 외부 파일 대신 JSON에 임베�
 3. 해설의 값이 코드와 일치하는지 확인(예: 문자열 길이).
 4. 다른 시험 파일을 통째로 복사해 덮어쓰지 말 것. id 접두사와 문제 내용이 해당 시험 것인지 확인.
 5. 수정 후 `node -e "JSON.parse(require('fs').readFileSync('data/<id>.json','utf8'))"`로 파싱 확인.
-6. 원본 소스는 사용자 바탕화면의 시험별 폴더(예: `2024-2_Mid/`)에 `.json`(문제문장·보기·해설)과 `.py`(코드)로 분리돼 있다. 의심스러우면 원본과 대조.
+6. 원본 소스는 `퀴즈 원본/`(git 제외, 로컬 전용)의 시험별 폴더(예: `2024-2_Mid/`)에 `.json`(문제문장·보기·해설)과 `.py`(코드)로 분리돼 있다. 웹이 읽는 것은 `data/*.json`뿐이며, 원본은 의심스러울 때 대조용. 수정은 `data/`에서만 한다.
 
 ## 외부 연동
 - Google 로그인(GSI)으로 사용자 식별, 닉네임은 `localStorage`(`quizUser` 등)와 시트에 저장.

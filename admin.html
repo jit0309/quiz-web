@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>관리자 통계 — 기출 퀴즈</title>
+<link rel="stylesheet" href="vendor/vs2015.min.css" />
 <style>
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,'Segoe UI','Noto Sans KR',sans-serif; background:#f4f6fb; color:#222; }
@@ -34,7 +35,7 @@
   .opt.correct { border-color:#43a047; background:#f1f8f2; }
   .opt.top-wrong { border-color:#e53935; background:#fdf1f0; }
   .opt .meta { font-size:12px; color:#666; margin-top:4px; }
-  pre { background:#1e1e2e; color:#e6e6f0; padding:12px; border-radius:10px; overflow-x:auto; font-size:13px; }
+  pre { background:#1e1e1e; color:#dcdcdc; padding:12px; border-radius:10px; overflow-x:auto; font-size:13px; }
   .muted { color:#888; font-size:13px; }
   .err { color:#c62828; }
   .note { font-size:12px; color:#888; margin-top:10px; line-height:1.5; }
@@ -91,6 +92,7 @@
   </div>
 </div>
 
+<script src="vendor/highlight.min.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 /* ═══════════════════ CONFIG ═══════════════════ */
@@ -194,6 +196,12 @@ let questionCache = {};
 let lastAgg = null;
 
 function $(id) { return document.getElementById(id); }
+function highlightCode(code) {
+  try {
+    if (window.hljs) return hljs.highlight(code, { language: 'python', ignoreIllegals: true }).value;
+  } catch (e) { /* fall through */ }
+  return esc(code);
+}
 function esc(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function pct(x) { return (x * 100).toFixed(1) + '%'; }
 
@@ -321,7 +329,7 @@ function showDetail(n) {
   d.innerHTML = `
     <b>${n}번</b> <span class="muted">오답 ${it.wrong}명 / ${valid}명 (${pct(it.rate)})</span>
     <p>${esc(parts[0].trim())}</p>
-    ${code ? `<pre>${esc(code)}</pre>` : ''}
+    ${code ? `<pre>${highlightCode(code)}</pre>` : ''}
     ${q.image ? `<img src="${q.image}" alt="문제 이미지" style="max-width:100%;border-radius:8px" />` : ''}
     ${opts}
     ${it.unknownSel ? `<div class="note">${it.unknownSel}건은 선택한 보기 번호 기록이 없어 분포에 포함되지 않았습니다.</div>` : ''}
