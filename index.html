@@ -399,6 +399,7 @@ function qKind(q) {
 }
 function isGradable(q) {
   if (q.question == null) return false;
+  if (q.ungraded) return true;   // 채점하지 않는 문제(해설에 대표 답변만 보여줌)
   const opts = Array.isArray(q.options) ? q.options : [];
   if (opts.length) return opts.some(o => o.isCorrect);
   return typeof q.answers === 'string' && q.answers.trim() !== '';
@@ -680,6 +681,7 @@ function submitAnswer() {
     const text = (ta.value || '').trim();
     if (!text) return;
     ta.disabled = true;
+    if (q.ungraded) { finishAnswer(q, { kind: 'saq', text, isCorrect: false, ungraded: true }); return; }
     const ok = saqCorrect(q, text);
     ta.style.borderColor = ok ? '#43a047' : '#e53935';
     ta.style.background  = ok ? '#e8f5e9' : '#ffebee';
@@ -690,17 +692,17 @@ function submitAnswer() {
 function explanationText(q, kor) {
   const exp = kor ? (q.explanation_kor || q.explanation_eng || '해설 없음')
                   : (q.explanation_eng || q.explanation_kor || 'No explanation');
-  return qKind(q) === 'saq' ? `정답: ${q.answers}\n\n${exp}` : exp;
+  return qKind(q) === 'saq' && !q.ungraded ? `정답: ${q.answers}\n\n${exp}` : exp;
 }
 
 function finishAnswer(q, entry) {
   answered = true;
   document.getElementById('submitBtn').className = 'submit-btn';
-  if (entry.isCorrect) score++;
+  if (entry.isCorrect && !entry.ungraded) score++;
   history.push({ q, ...entry });
 
   const expEl = document.getElementById('explanation');
-  expEl.className = 'explanation show ' + (entry.isCorrect ? 'correct-exp' : 'wrong-exp');
+  expEl.className = 'explanation show ' + (entry.ungraded ? '' : entry.isCorrect ? 'correct-exp' : 'wrong-exp');
   langKor = true;
   document.getElementById('langBtn').textContent = '🌐 English';
   document.getElementById('expText').textContent = explanationText(q, true);
@@ -731,8 +733,8 @@ function wrongToken(h) {
 
 async function showResult() {
   showScreen('screen-result');
-  const total = questions.length;
-  const pct   = Math.round((score/total)*100);
+  const total = questions.filter(q => !q.ungraded).length;   // 채점 안 하는 문제는 제외
+  const pct   = total ? Math.round((score/total)*100) : 0;
   const emoji = pct===100?'🏆':pct>=80?'😄':pct>=60?'🙂':pct>=40?'😅':'😢';
 
   document.getElementById('resEmoji').textContent = emoji;
@@ -760,7 +762,7 @@ async function showResult() {
   if (SHEET_URL) {
     await sendToSheet({ googleId: userInfo.id, nickname: finalNick, email: userInfo.email,
                         exam: currentExam.id, score, total, rate: pct,
-                        wrong: history.filter(h => !h.isCorrect)
+                        wrong: history.filter(h => !h.isCorrect && !h.ungraded)
                                .sort((a,b) => qNum(a.q) - qNum(b.q))
                                .map(wrongToken).join(', '),
                         time: new Date().toLocaleString('ko-KR') });
@@ -899,13 +901,13 @@ function renderReview() {
       : (q.explanation_eng || q.explanation_kor || 'No explanation');
 
     const div = document.createElement('div');
-    div.className = `review-item ${isCorrect?'ri-correct':'ri-wrong'}`;
+    div.className = `review-item ${item.ungraded?'':isCorrect?'ri-correct':'ri-wrong'}`;
     div.innerHTML = `
-      <div class="ri-question">${i+1}. ${escHtml(parts[0].trim())} ${isCorrect?'✅':'❌'}</div>
+      <div class="ri-question">${i+1}. ${escHtml(parts[0].trim())} ${item.ungraded?'📝':isCorrect?'✅':'❌'}</div>
       ${q.image ? `<img src="${q.image}" alt="문제 이미지" style="max-width:100%;border-radius:8px;margin-bottom:8px;" />` : ''}
       ${code ? `<pre class="ri-code">${highlightCode(code)}</pre>` : ''}
-      ${!isCorrect ? `<div class="ri-answer"><b style="color:#e53935">내 답: </b>${escHtml(mine)}</div>` : ''}
-      <div class="ri-answer"><b style="color:#43a047">정답: </b>${escHtml(right)}</div>
+      ${item.ungraded ? `<div class="ri-answer"><b>내 답(채점 안 함): </b>${escHtml(mine)}</div>` : `${!isCorrect ? `<div class="ri-answer"><b style="color:#e53935">내 답: </b>${escHtml(mine)}</div>` : ''}
+      <div class="ri-answer"><b style="color:#43a047">정답: </b>${escHtml(right)}</div>`}
       <div class="ri-exp">${escHtml(exp)}</div>`;
     list.appendChild(div);
   });

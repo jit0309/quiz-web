@@ -161,7 +161,7 @@ function examLabel(id) {
 // 앱(index.html)과 같은 기준으로 유효한 문제만 남긴다.
 function validQuestions(raw) {
   return raw.filter(q => {
-    if (q.question == null) return false;
+    if (q.question == null || q.ungraded) return false;
     const opts = Array.isArray(q.options) ? q.options : [];
     if (opts.length) return opts.some(o => o.isCorrect);
     return typeof q.answers === 'string' && q.answers.trim() !== '';
