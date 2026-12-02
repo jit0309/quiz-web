@@ -81,7 +81,6 @@
       "class",
       "function"
     ],
-    "image": "data/img/2025_1_f_3.png",
     "question": "Please choose the most appropriate output for the following code:\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n    def __add__(self, other):\n        try:\n            result = self.value + other.value\n            return result\n        except:\n            return self.value\n\nnum1 = Num(10)\nnum2 = Num(20)\nnum3 = num1 + num2\nnum4 = Num(40)\n\nprint(num4 + num3)",
     "options": [
       {
@@ -125,7 +124,6 @@
     "tags": [
       "class"
     ],
-    "image": "data/img/2025_1_f_4.png",
     "question": "Please choose the most appropriate output for the following code:\n\nclass Singer:\n    count = 0\n    def __init__(self, name):\n        self.name = name\n        Singer.count += 1\n\nrose = Singer(\"Rose\")\n\nrose.count = 0\n\nlisa = Singer(\"Lisa\")\n\nprint(Singer.count, rose.count, lisa.count)",
     "options": [
       {
@@ -170,7 +168,6 @@
       "class",
       "function"
     ],
-    "image": "data/img/2025_1_f_5.png",
     "question": "Please choose the most appropriate output for the following code:\n\nclass A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\"\n\nclass C(B):\n    def hello(a):\n        return super().hello()\n\nc = C()\nprint(c.hello())",
     "options": [
       {
@@ -208,7 +205,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_1_f_6.png",
     "question": "Please choose the most appropriate code for the yellow box to use my module in the main.py:\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\n[main.py]\n?\n\nresult1 = my.add(1, 2)\nprint(result1) # 3\n\nresult2 = my.sub(3, 2)\nprint(result2) # 1",
     "options": [
       {

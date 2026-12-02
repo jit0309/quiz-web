@@ -172,7 +172,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_f_6.png",
     "question": "아래 코드의 실행 결과가 Park 20이 되도록 노란색 빈칸에 들어갈 수 있는 코드를 모두 고르세요. (모두 맞춰야 정답)\nSelect all expressions that can fill the yellow blank so that the code below prints Park 20. (You must select all correct answers.)\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, age):\n        super().__init__(?)\n        self.age = age\n\ns = Student('Park', 20)\n\nprint(s.name, s.age) # output: Park 20",
     "options": [
       {
@@ -210,7 +209,6 @@
     "type": "saq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_f_7.png",
     "question": "특정 폴더에 아래 두 개의 파일 (my.py와 main.py) 만 존재합니다.\nmain.py를 실행했을 때 30과 -10이 출력되도록 하려면 main.py의 노란색 네모칸에 어떤 코드가 들어가야할까요?\nThere are only two files, my.py and main.py, in a specific folder.\nWhat code should be placed in the yellow box in main.py so that it outputs 30 and -10 when executed?\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\ndef div(a, b):\n    return a/b\n\n[main.py]\n?\nn, k = 10, 20\n\nprint(m.add(n, k)) # 30\nprint(m.sub(n, k)) # -10",
     "options": null,
     "answers": "import my as m",

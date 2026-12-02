@@ -40,7 +40,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_1_f_4.png",
     "question": "Which of the following expressions best fit into the blank (yellow box) to correctly complete the code? Please select all applicable answers.\nNote: There may be one or more correct answers. To receive a 1 point, you must select all the correct choices.\n아래 코드의 빈칸(노란색 박스)에 들어갈 코드로 가장 알맞은 것을 모두 고르시오.\n주의: 정답은 1개일 수도 있고 2개 이상일 수도 있습니다. 정답을 모두 정확하게 선택해야 점수가 인정됩니다.\n\nclass A:\n    def __init__(self):\n        self.value = \"A\"\n\nclass B(A):\n    def __init__(self):\n        self.value = \"B\"\n\nclass C(B):\n    def __init__(self):\n        ?\n\nc = C()\nprint(c.value) # A",
     "options": [
       {
@@ -78,7 +77,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_1_f_5.png",
     "question": "What is the expected output of the following code?\n아래 코드의 실행 결과로 가장 알맞은 보기를 고르시오.\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n\n    def __add__(self, other):\n        return self + other\n\n    def __str__(self):\n        return \"OhMyGodError\"\n\ntry:\n    n1 = Num(5)\n    n2 = Num(0)\n    result = n1 + n2\nexcept ZeroDivisionError:\n    result = \"ZeroDivisionError\"\nexcept:\n    result = \"Error\"\nfinally:\n    print(result)",
     "options": [
       {
@@ -116,7 +114,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_1_f_6.png",
     "question": "What is the expected output of the following code?\n아래 코드의 실행 결과로 가장 알맞은 보기를 고르시오.\n\nclass Person:\n    name = \"Hi\"\n    def __init__(self, name):\n        name = name\n    def __len__(self):\n        return len(self.name)\n\np1 = Person(\"Alice\")\np2 = Person(\"Bob\")\np3 = Person(\"John\")\nprint(len(p2))",
     "options": [
       {
@@ -158,7 +155,6 @@
     "type": "saq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_1_f_7.png",
     "question": "To successfully import the pandas.py module into main.py and call the read_csv function, what code should be written in the first line of main.py (the yellow box)? Please write the correct statement.\nNote: Case-sensitive. Please ensure correct spacing in your answer.\n왼쪽의 pandas.py 모듈을 main.py에서 정상적으로 import해서 read_csv 함수를 호출하려고 합니다. 이 때 main.py 코드의 첫 줄(노란색 박스)에 들어갈 알맞은 코드를 작성하시오.\n주의: 띄어쓰기에 유의하여 소문자로 정확히 입력하세요.\n\n[pandas.py]\ndef read_csv(path):\n    return path\n\ndef read_excel(path):\n    return path\n\n[main.py]\n?\nprint(pd.read_csv('data.csv'))",
     "options": null,
     "answers": "import pandas as pd",

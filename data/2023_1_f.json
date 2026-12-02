@@ -4,7 +4,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_1.png",
     "question": "Please choose the most appropriate output for the code.\n\nL1 = [(1, 2), [3, 4]]\nL2 = L1.copy()\nL2[0]=3\nL2[1][0]=[5]\nprint(L1)",
     "options": [
       {
@@ -42,7 +41,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_2.png",
     "question": "Please choose the most appropriate output for the code.\n\nclass Book(object):\n    def __init__(self, title, author, page=None):\n        self.title = title\n        self.author = author\n        if page:\n            self.page = page\n\nb1 = Book(\"Python\", \"Park\", 99)\nBook.page = 100\nprint(b1.page)",
     "options": [
       {
@@ -80,7 +78,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_3.png",
     "question": "Please choose the most appropriate output for the code.\n\nclass Value:\n    def __init__(self, value):\n        self.value = value\n    def __add__(self, other):\n        \"\"\"This magic method is called for the operator +\"\"\"\n        return self.value + other.value\n    def __eq__(self, other):\n        \"\"\"This magic method is called for the operator ==\"\"\"\n        return \"Value.__eq__\"\n\nv1 = Value(10)\nv2 = Value(20)\nprint((v1+v2)==30)",
     "options": [
       {
@@ -118,7 +115,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_4.png",
     "question": "Please choose the most appropriate output for the code.\n\nclass Student:\n    def __init__(self, name):\n        self.name = name\n    def get_uppercase_name(name):\n        return name.upper()\n\ns1 = Student(\"Guido\")\nprint(s1.get_uppercase_name(s1.name))",
     "options": [
       {
@@ -156,7 +152,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_5.png",
     "question": "Please choose the most appropriate output printed when the last line e = C() is executed.\n마지막 줄 e = C()를 실행했을 때 출력되는 내용으로 가장 적절한 것을 고르세요.\n\nclass A():\n    def __init__(self):\n        print(\"A\", end=\",\")\n\nclass B1(A):\n    def __init__(self):\n        print(\"B1\", end=\",\")\n        super().__init__()\n\nclass B2(A):\n    def __init__(self):\n        print(\"B2\", end=\",\")\n        super().__init__()\n\nclass C(B2, B1):\n    def __init__(self):\n        print(\"C\", end=\",\")\n        super().__init__()\n\nprint(C.__mro__)\n\"\"\"\n(<class '__main__.C'>,\n<class '__main__.B2'>,\n<class '__main__.B1'>,\n<class '__main__.A'>,\n<class 'object'>)\n\"\"\"\n\ne = C()",
     "options": [
       {
@@ -194,7 +189,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_6.png",
     "question": "Please choose the most appropriate output for the code.\n\ndef int_converter(value):\n    try:\n        return int(value)\n    except ValueError as e:\n        return e\n    except NameError as e:\n        return e\n    else:\n        return \"No Error\"\n    finally:\n        return \"Finally\"\n\nprint(int_converter(\"zero\"))",
     "options": [
       {
@@ -232,7 +226,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_1_f_7.png",
     "question": "Please choose the most appropriate output for the code.\n\nclass Person:\n    base_age = 1\n    def __init__(self, name):\n        self.name = name\n\n    @classmethod\n    def set_base_age(cls, age):\n        cls.base_age = age\n\nclass PersonFrom2023(Person):\n    pass\n\np1 = Person(\"Park\")\np2 = PersonFrom2023(\"Kim\")\nPersonFrom2023.set_base_age(0)\nprint(p1.base_age, p2.base_age)",
     "options": [
       {

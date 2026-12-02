@@ -7,7 +7,6 @@
       "for",
       "if"
     ],
-    "image": "data/img/2023_2_f_1.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\ntotal = 0\nfor n in range(0, 5):\n    if n%2==0:\n        total += n\n    else:\n        break\n\nprint(total)",
     "options": [
       {
@@ -49,7 +48,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2023_2_f_2.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\nA = [(1, 2), {\"Park\": 90}]\nB = A.copy()\n\nA[0] = [3]\nA[1][\"Park\"] = 100\n\nprint(B)",
     "options": [
       {
@@ -94,7 +92,6 @@
       "function",
       "if"
     ],
-    "image": "data/img/2023_2_f_3.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\ndef divide(a, b):\n    try:\n        result = a/b\n    except ZeroDivisionError:\n        return divide(a, b+2)\n    except:\n        return divide(a, int(b)+1)\n    else:\n        return result\n\nprint(divide(10, \"0\"))",
     "options": [
       {
@@ -138,7 +135,6 @@
     "tags": [
       "class"
     ],
-    "image": "data/img/2023_2_f_4.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\nclass Group:\n    count = 0\n    def __init__(self, count):\n        Group.count += 1\n        self.count = count\n\ng = Group(10)\nGroup.count = 30\n\nprint(g.count, Group.count)",
     "options": [
       {
@@ -183,7 +179,6 @@
       "class",
       "function"
     ],
-    "image": "data/img/2023_2_f_5.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\nclass Integer():\n    def __init__(self, number):\n        self.number = number\n    def __add__(self, other):\n        return self.number + other.number\n\nInt1 = Integer(10)\nInt2 = Integer(20)\nInt3 = Integer(30)\nresult = Int1 + Int2 + Int3\nprint(result)",
     "options": [
       {
@@ -228,7 +223,6 @@
       "class",
       "function"
     ],
-    "image": "data/img/2023_2_f_6.png",
     "question": "다음 코드의 출력으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate output for the code.\n\nclass Person(object):\n    height = 0\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\nclass Student(Person):\n    def get_height(self):\n        return self.height\n\np = Person(\"Park\", 20)\ns = Student(\"Kim\", 21)\n\np.height=170\nprint(s.get_height())",
     "options": [
       {

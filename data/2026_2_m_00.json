@@ -245,7 +245,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_2_m_00_10.png",
     "question": "아래 두 코드를 한 폴더에 두고, me.py 파일을 실행한 결과로 가장 적절한 값은?\nWhat is the expected output when placing both code files in the same directory and running me.py?\n\n[func.py]\ndef square(n):\n    return n*n\n\npi = 3.14\nname = 'me'\n\n[me.py]\nimport func as f\n\nprint(f.__name__)",
     "options": [
       {

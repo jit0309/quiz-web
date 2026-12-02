@@ -4,7 +4,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_1.png",
     "question": "Which of the following variables will result in a different value?\n다음 중 혼자 다른 값을 출력하는 변수는 무엇입니까?\n\nword = \"Golden\"\n\na = word.lower()\nb = word[:len(word)].lower()\nc = word[::].lower()\nd = word[0::].lower()\ne = word[:7:].lower()\nf = word[::1].lower()\ng = word[:2].lower() + word[3:].lower()\n\nprint(a, b, c, d, e, f, g)",
     "options": [
       {
@@ -46,7 +45,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_2.png",
     "question": "Which of the following is the most appropriate output of the code?\n\nL1 = [0, [1], (2, 3)]\nL2 = L1.copy()\n\nL1.append(9)\nL1[1].append([2])\n\nprint(L2)",
     "options": [
       {
@@ -84,7 +82,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_3.png",
     "question": "Which of the following is the most appropriate output of the code?\n\nS = {1, 2, [(3, 4), 5]}\nprint(len(S))",
     "options": [
       {
@@ -122,7 +119,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_4.png",
     "question": "Which of the following is the most appropriate output of the code?\n\nL = [False]\n\nif L:\n    L.append(True)\nif L:\n    L.clear()\nif L:\n    L.append(False)\n\nprint(len(L))",
     "options": [
       {
@@ -164,7 +160,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_5.png",
     "question": "Which of the following is the most appropriate output of the code?\n\nL = [[1], (2, 3), [4]]\nanswer = 0\n\nfor n in L:\n    if (len(n)==1) or (len(n)==2):\n        answer += n[0]\n    else:\n        break\n\nprint(answer)",
     "options": [
       {
@@ -206,7 +201,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_6.png",
     "question": "Which of the following is the most appropriate output of the code?\n\nn = 1\nwhile n<3:\n    for m in range(1, 5):\n        n += m\n\nprint(n)",
     "options": [
       {
@@ -248,7 +242,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_7.png",
     "question": "Which of the following is the most appropriate output of the code?\n\ndef func(a, b):\n    if a>b:\n        return a-b\n    else:\n        return a+b\n    return None\n\nresult = func([1, 2])\nprint(result)",
     "options": [
       {
@@ -290,7 +283,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_8.png",
     "question": "Which of the following is the most appropriate output of the code?\n\ndef func1(a, b):\n    return a, b\n\ndef func2(c, d):\n    return c, d\n\nresult = func1(1, 2) + func2(2, 1)\nprint(set(result))",
     "options": [
       {
@@ -332,7 +324,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_9.png",
     "question": "Which of the following is the most appropriate output of the code?\n\ndef func(*L):\n    for n in L:\n        if n==1:\n            return 1\n        elif n==2:\n            return 2\n        elif n==3:\n            return 3\n        elif n==4:\n            return 4\n\narg = [(1,), 2, 3, 4]\nprint(func(arg))",
     "options": [
       {
@@ -374,7 +365,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2025_2_m_10.png",
     "question": "Which of the following is the most appropriate output of the code?\n\ndef func(a, *b, **c):\n    return a+sum(b)\n\nresult = func(1, 2, 3, b=4, c=5)\nprint(result)",
     "options": [
       {

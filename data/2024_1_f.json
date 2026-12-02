@@ -317,7 +317,6 @@
     "type": "saq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2024_1_f_9.png",
     "question": "Enter the appropriate keyword for the yellow question mark box.\n노란색 물음표 박스에 들어갈 적절한 키워드를 입력하세요.\n\n? open('./test.txt', 'r') as f:\n    contents = f.readlines()\n    print(contents)",
     "options": null,
     "answers": "with",
@@ -332,7 +331,6 @@
     "tags": [
       "function"
     ],
-    "image": "data/img/2024_1_f_10.png",
     "question": "When trying to use the my module in main.py, which code is most appropriate to enter in the yellow box?\nmy 모듈을 main.py 에서 사용하려고 한다. 다음 중 노란색 박스에 들어갈 코드로 가장 적절한 것은?\n\n[my.py]\ndef plus(a, b):\n    return a+b\n\n[main.py]\n?\nresult = plus(1, 2)\nprint(result)",
     "options": [
       {

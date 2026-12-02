@@ -239,7 +239,6 @@
       "class",
       "function"
     ],
-    "image": "data/img/2024_2_f_7.png",
     "question": "Please choose the most appropriate code to fill in the white box so that the code prints \"Hello.\"\n다음 코드가 \"Hello\" 를 출력하도록 만들기 위해, 흰색 박스에 들어갈 값으로 가장 알맞은 것을 고르세요.\n\nclass A():\n    def hello(self):\n        return \"Hello\"\n\nclass B(A):\n    def hello(self):\n        return ?.hello()\n\nb = B()\nprint(b.hello())",
     "options": [
       {

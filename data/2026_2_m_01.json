@@ -316,7 +316,6 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "image": "data/img/2026_2_m_01_10.png",
     "question": "아래 두 파일이 하나의 폴더에 있다고 가정하고, me.py 파일을 실행시킨 결과로 가장 알맞은 것을 보기에서 고르시오.\nAssuming that the two files below are in the same folder, select the option that best represents the output of executing me.py\n\n[math.py]\ndef square(n):\n    return n*n\n\nname = 'mathematics'\n\n[me.py]\nimport math as m\n\nprint(__name__)",
     "options": [
       {
