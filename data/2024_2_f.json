@@ -281,7 +281,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_2_f_8.png",
-    "question": "Please choose the inappropriate code to fill in the white box (Line 6) so that 'Karina' appears in red on the web browser.\nKarina 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 6)에 들어갈 값으로 적절하지 않은 것을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n        <style>\n            ?\n        </style>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n    </body>\n</html>",
+    "question": "Please choose the inappropriate code to fill in the white box (Line 6) so that 'Karina' appears in red on the web browser.\nKarina 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 6)에 들어갈 값으로 적절하지 않은 것을 고르세요.",
     "options": [
       {
         "text": ".korea #leader {color: red;}",
@@ -319,7 +319,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_2_f_9.png",
-    "question": "Please write the appropriate code to fill in the white box (Line 21) so that 'Ningning' appears in red on the web browser.\n(I will mannually evaluate this questions.  If it works, you will get 2 points)\nNingning 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 21)에 들어갈 값으로 적절한 값을 쓰세요.\n(제대로 된 답을 적었는데도 틀렸다고 뜨더라도 당황하지 말고 저한테 연락주세요. 브라우저에서 제대로 동작하면 맞다고 수정해드립니다)\n\n<힌트: 아래 5가지중 하나를 잘 활용하세요 | Hint: you can use one of the followings>\n- document.getElementById\n- document.getElementsByClassName\n- document.getElementsByTagName\n- document.querySelector\n- document.querySelectorAll\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n        <script>\n            let e = ?[3];\n            e.style.color = 'red';\n        </script>\n    </body>\n</html>",
+    "question": "Please write the appropriate code to fill in the white box (Line 21) so that 'Ningning' appears in red on the web browser.\n(I will mannually evaluate this questions.  If it works, you will get 2 points)\nNingning 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 21)에 들어갈 값으로 적절한 값을 쓰세요.\n(제대로 된 답을 적었는데도 틀렸다고 뜨더라도 당황하지 말고 저한테 연락주세요. 브라우저에서 제대로 동작하면 맞다고 수정해드립니다)\n\n<힌트: 아래 5가지중 하나를 잘 활용하세요 | Hint: you can use one of the followings>\n- document.getElementById\n- document.getElementsByClassName\n- document.getElementsByTagName\n- document.querySelector\n- document.querySelectorAll",
     "options": null,
     "answers": "document.getElementsByTagName('p')",
     "correctAnswerRate": "",
@@ -332,7 +332,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_2_f_10.png",
-    "question": "Please choose all the appropriate code to fill in the white box so that only 'Karina' and 'Winter' appear in red on the web browser (The answer may be just one, or there may be more than one. You must find all of them to get points).\n웹 브라우저에서 'Karina'와 'Winter'만 빨간색으로 보이게 만들기 위해, 흰색 박스에 들어갈 값으로 알맞은 것을 모두 고르세요 (정답은 하나일 수도 있고 여러개일 수도 있습니다. 모두 맞춰야 정답입니다).\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n        <script>\n            let element = ?\n            for (let e of element) {\n                e.style.color = 'red';\n            }\n        </script>\n    </body>\n</html>",
+    "question": "Please choose all the appropriate code to fill in the white box so that only 'Karina' and 'Winter' appear in red on the web browser (The answer may be just one, or there may be more than one. You must find all of them to get points).\n웹 브라우저에서 'Karina'와 'Winter'만 빨간색으로 보이게 만들기 위해, 흰색 박스에 들어갈 값으로 알맞은 것을 모두 고르세요 (정답은 하나일 수도 있고 여러개일 수도 있습니다. 모두 맞춰야 정답입니다).",
     "options": [
       {
         "text": "document.getElementsByClassName('.korea');",
@@ -374,7 +374,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_2_f_11.png",
-    "question": "Imagine that you selected Giselle and Ningning from the following HTML, and clicked the 'Submit' button.\nThen, the web browser will move to result.html.\nPlease choose the most appropriate code to fill in the white box right after result.html on thr URL bar.\n아래 HTML 문서에서 Giselle 과 Ningning을 선택하고 Submit 버튼을 클릭했다고 칩시다.\n그럼 웹 브라우저는 result.html 페이지로 이동하게 될 겁니다.\n이 때 브라우저 URL 바에서 result.html에 뒤이어 흰색 박스에 들어갈 가장 적절한 값을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <form method=\"get\" action=\"result.html\">\n            <input type=\"checkbox\" name=\"aespa\" value=\"k\">\n            <label>Karina</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"w\">\n            <label>Winter</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"g\">\n            <label>Giselle</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"n\">\n            <label>Ningning</label><br>\n            <br>\n            <input type=\"submit\" value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "question": "Imagine that you selected Giselle and Ningning from the following HTML, and clicked the 'Submit' button.\nThen, the web browser will move to result.html.\nPlease choose the most appropriate code to fill in the white box right after result.html on thr URL bar.\n아래 HTML 문서에서 Giselle 과 Ningning을 선택하고 Submit 버튼을 클릭했다고 칩시다.\n그럼 웹 브라우저는 result.html 페이지로 이동하게 될 겁니다.\n이 때 브라우저 URL 바에서 result.html에 뒤이어 흰색 박스에 들어갈 가장 적절한 값을 고르세요.",
     "options": [
       {
         "text": "$checkbox=g&checkbox=n",

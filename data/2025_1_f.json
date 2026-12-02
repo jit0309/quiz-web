@@ -243,7 +243,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_1_f_7.png",
-    "question": "When you open the HTML using a web browser, the color of the text \"Lisa\" appears blue as shown on the right.\nPlease choose TWO of the following CSS selectors to fill in the yellow box in the HTML (line 6).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Lisa 글자가 파란색으로 보입니다. (Must find the exact answers to get points)\n보기 중, HTML 코드 6번째 줄의 노란색 박스에 적절한 CSS selector를 2개 고르세요. (모두 맞춰야 정답)\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n        <style>\n            ? {\n                color: blue;\n            }\n        </style>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>A South Korean girl group</p>\n        <div id=\"members\">\n            <h2>Members</h2>\n            <ul>\n                <li class=\"korean\">Jisoo</li>\n                <li class=\"korean\">Jennie</li>\n                <li class=\"korean\">Rosé</li>\n                <li class=\"thai\">Lisa</li>\n            </ul>\n        </div>\n    </body>\n</html>",
+    "question": "When you open the HTML using a web browser, the color of the text \"Lisa\" appears blue as shown on the right.\nPlease choose TWO of the following CSS selectors to fill in the yellow box in the HTML (line 6).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Lisa 글자가 파란색으로 보입니다. (Must find the exact answers to get points)\n보기 중, HTML 코드 6번째 줄의 노란색 박스에 적절한 CSS selector를 2개 고르세요. (모두 맞춰야 정답)",
     "options": [
       {
         "text": ".korean",
@@ -281,7 +281,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_1_f_8.png",
-    "question": "When you open the HTML using a web browser, the color of the text \"Jisoo\" appears blue as shown on the right.\nPlease choose the most appropriate code to fill in the yellow box in the HTML (line 23).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Jisoo 글자가 파란색으로 보입니다.\n보기 중, HTML 코드 23번째 줄의 노란색 박스에 가장 적절한 코드를 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>A South Korean girl group</p>\n        <div id=\"members\">\n            <h2>Members</h2>\n            <ul>\n                <li class=\"korean\">Jisoo</li>\n                <li class=\"korean\">Jennie</li>\n                <li class=\"korean\">Rosé</li>\n                <li class=\"thai\">Lisa</li>\n            </ul>\n        </div>\n        <div>\n            <h2>Popular Song</h2>\n            <p>APT. (with Bruno Mars)</p>\n        </div>\n        <script>\n            let e = ?\n            e.style.color='blue';\n        </script>\n    </body>\n</html>",
+    "question": "When you open the HTML using a web browser, the color of the text \"Jisoo\" appears blue as shown on the right.\nPlease choose the most appropriate code to fill in the yellow box in the HTML (line 23).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Jisoo 글자가 파란색으로 보입니다.\n보기 중, HTML 코드 23번째 줄의 노란색 박스에 가장 적절한 코드를 고르세요.",
     "options": [
       {
         "text": "document.querySelectorAll('li')[1];",
@@ -323,7 +323,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_1_f_9.png",
-    "question": "When you open the HTML page in a web browser, you can choose one of the members using the radio buttons (as shown on the right).\nIf you select 'Jennie' and then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.\n웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 라디오 버튼으로 멤버 중 하나를 선택할 수 있습니다.\n'Jennie'를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 전송됩니다.\n이 때, URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>Who is your favorite member</p>\n        <form method=\"get\", action=\"result.html\">\n            <input type=\"radio\", name=\"member\", value=\"ji\">\n            <label>Jisoo</label><br>\n            <input type=\"radio\", name=\"member\", value=\"je\">\n            <label>Jennie</label><br>\n            <input type=\"radio\", name=\"member\", value=\"ro\">\n            <label>Rosé</label><br>\n            <input type=\"radio\", name=\"member\", value=\"li\">\n            <label>Lisa</label><br><br>\n            <input type=\"submit\", value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "question": "When you open the HTML page in a web browser, you can choose one of the members using the radio buttons (as shown on the right).\nIf you select 'Jennie' and then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.\n웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 라디오 버튼으로 멤버 중 하나를 선택할 수 있습니다.\n'Jennie'를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 전송됩니다.\n이 때, URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.",
     "options": [
       {
         "text": "?member=Jennie",

@@ -222,7 +222,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_2_f_8.png",
-    "question": "왼쪽 HTML을 실행하면 오른쪽 화면과 같이 나오도록 만들기 위해서 노란색 네모칸에 들어갈 값으로 알맞을 것을 모두 고르세요.\nSelect all values that should be placed in the yellow box so that the HTML code on the left produces the output shown on the right screen.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Demon Hunters</title>\n        <style>\n            ? {\n                color: blue;\n            }\n        </style>\n    </head>\n    <body>\n        <h1>Demon Hunters</h1>\n        <h2 id=\"group\">Groups</h2>\n        <div>\n            <h3>Huntrix</h3>\n            <ul>\n                <li class=\"huntrix\">Rumi</li>\n                <li class=\"huntrix\">Mira</li>\n                <li class=\"huntrix\">Joy</li>\n            </ul>\n        </div>\n    </body>\n</html>",
+    "question": "왼쪽 HTML을 실행하면 오른쪽 화면과 같이 나오도록 만들기 위해서 노란색 네모칸에 들어갈 값으로 알맞을 것을 모두 고르세요.\nSelect all values that should be placed in the yellow box so that the HTML code on the left produces the output shown on the right screen.",
     "options": [
       {
         "text": "huntrix",
@@ -260,7 +260,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_2_f_9.png",
-    "question": "웹 브라우저에서 Rumi만 빨간색으로 보이도록, 아래 HTML 코드의 노란색 빈칸에 들어갈 코드로 알맞은 것을 모두 고르세요.\nSelect all expressions that fit into the yellow blank in the HTML code below so that only Rumi appears in red on the web browser.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Demon Hunters</title>\n    </head>\n    <body>\n        <h1>Demon Hunters</h1>\n        <h2 id=\"group\">Groups</h2>\n        <div>\n            <h3>Huntrix</h3>\n            <ul>\n                <li class=\"huntrix\">Rumi</li>\n                <li class=\"huntrix\">Mira</li>\n                <li class=\"huntrix\">Joy</li>\n            </ul>\n        </div>\n        <script>\n            let e = ?\n            e.style.color = 'red';\n        </script>\n    </body>\n</html>",
+    "question": "웹 브라우저에서 Rumi만 빨간색으로 보이도록, 아래 HTML 코드의 노란색 빈칸에 들어갈 코드로 알맞은 것을 모두 고르세요.\nSelect all expressions that fit into the yellow blank in the HTML code below so that only Rumi appears in red on the web browser.",
     "options": [
       {
         "text": "document.querySelectorAll('li')[0];",
@@ -298,7 +298,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_2_f_10.png",
-    "question": "웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 체크박스 버튼으로 Saja Boys 멤버 중 하나를 선택할 수 있습니다.\nJinu와 Abby를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 result.html으로 전송됩니다.\n이 때, 하단 그림의 URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\nWhen you open the HTML page in a web browser, you can choose one of the members using the checkbox buttons (as shown on the right).\nIf you select 'Jinu' and 'Abby' then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Saja Boys</h1>\n        <p>Who is your favorite member</p>\n        <form method=\"get\", action=\"result.html\">\n            <input type=\"checkbox\", name=\"member\", value=\"j\">\n            <label>Jinu</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"a\">\n            <label>Abby</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"m\">\n            <label>Mystery</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"r\">\n            <label>Romance</label><br><br>\n            <input type=\"submit\", value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "question": "웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 체크박스 버튼으로 Saja Boys 멤버 중 하나를 선택할 수 있습니다.\nJinu와 Abby를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 result.html으로 전송됩니다.\n이 때, 하단 그림의 URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\nWhen you open the HTML page in a web browser, you can choose one of the members using the checkbox buttons (as shown on the right).\nIf you select 'Jinu' and 'Abby' then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.",
     "options": [
       {
         "text": "?member=j,a",

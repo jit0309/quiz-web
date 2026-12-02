@@ -373,7 +373,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_1_f_11.png",
-    "question": "When you open the HTML on the left in a web browser and click the button, the text \"Park\" turns red.\nWhich code is most appropriate to enter in the white box (Line 14)?\n왼쪽의 HTML문서를 웹브라우저로 열고, 버튼을 클릭하면 Park 텍스트의 색깔이 빨간색으로 바뀐다.\n다음 중 14번 라인의 하얀색 박스에 들어갈 코드로 가장 적절한 것은?\n\n<!DOCTYPE html>\n<html>\n<head>\n    <title>Final Quiz</title>\n</head>\n<body>\n    <h1 id=\"course\">Web/Python</h1>\n    <p class=\"professor\">Park</p>\n    <p class=\"student\">Lee</p>\n    <p class=\"student\">Kim</p>\n    <button onclick=\"change_color('red')\">Click</button>\n    <script>\n    function change_color(color) {\n        ?\n        e.style.color = color;\n    }\n    </script>\n</body>\n</html>",
+    "question": "When you open the HTML on the left in a web browser and click the button, the text \"Park\" turns red.\nWhich code is most appropriate to enter in the white box (Line 14)?\n왼쪽의 HTML문서를 웹브라우저로 열고, 버튼을 클릭하면 Park 텍스트의 색깔이 빨간색으로 바뀐다.\n다음 중 14번 라인의 하얀색 박스에 들어갈 코드로 가장 적절한 것은?",
     "options": [
       {
         "text": "let e = document.querySelectorAll('.professor')[0];",
@@ -415,7 +415,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_1_f_12.png",
-    "question": "When you open the HTML on the left in a web browser, you can see the screen on the right.\nWhich code is the most inappropriate to enter in the white box (Line 6)?\n왼쪽의 HTML문서를 웹브라우저로 열면 오른쪽과 같은 화면이 나온다.\n다음 중 6번 라인의 하얀색 박스에 들어갈 코드로 가장 적절하지 않은 것은?\n\n<!DOCTYPE html>\n<html>\n<head>\n    <title>Final Quiz</title>\n    <style>\n        ?\n    </style>\n</head>\n<body>\n    <h1 id=\"course\">Web/Python</h1>\n    <p class=\"professor\">Park</p>\n    <p class=\"student\">Lee</p>\n    <p class=\"student\">Kim</p>\n</body>\n</html>",
+    "question": "When you open the HTML on the left in a web browser, you can see the screen on the right.\nWhich code is the most inappropriate to enter in the white box (Line 6)?\n왼쪽의 HTML문서를 웹브라우저로 열면 오른쪽과 같은 화면이 나온다.\n다음 중 6번 라인의 하얀색 박스에 들어갈 코드로 가장 적절하지 않은 것은?",
     "options": [
       {
         "text": "body, .student { color: red;}",

@@ -264,7 +264,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2023_1_f_8.png",
-    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 6번 라인에 들어갈 적절하지 않은 CSS를 고르세요.\nPlease choose the inappropriate CSS for the Line #6 on the HTML document to create the webpage (right).\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Final Exam</title>\n        <style>\n            ?\n        </style>\n    </head>\n    <body>\n        <h1>Web/Python Class</h1>\n        <h2>Professor List</h2>\n        <ul>\n            <li id=\"sangkeun\">Park</li>\n        </ul>\n        <h2>Student List</h2>\n        <h3>Computer Enginerring</h3>\n        <ul class=\"dept_computer\">\n            <li id=\"kim\">Kim</li>\n            <li id=\"lee\">Lee</li>\n        </ul>\n        <h3>Software Convergence</h3>\n        <ul class=\"dept_software\">\n            <li id=\"kang\">Kang</li>\n            <li id=\"lim\">Lim</li>\n        </ul>\n    </body>\n</html>",
+    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 6번 라인에 들어갈 적절하지 않은 CSS를 고르세요.\nPlease choose the inappropriate CSS for the Line #6 on the HTML document to create the webpage (right).",
     "options": [
       {
         "text": "ul.dept_computer {color: red; }",
@@ -298,7 +298,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2023_1_f_9.png",
-    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 24번 라인에 들어갈 적절하지 않은 CSS를 고르세요.\nPlease choose the inappropriate CSS for the Line #24 on the HTML document to create the webpage (right).\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Final Exam</title>\n    </head>\n    <body>\n        <h1>Web/Python Class</h1>\n        <h2>Professor List</h2>\n        <h3 id=\"sangkeun\">Park</h3>\n        <div id=\"student\">\n            <h2>Student List</h2>\n            <h3>Computer Enginerring</h3>\n            <ul class=\"department\">\n                <li id=\"kim\">Kim</li>\n                <li id=\"lee\">Lee</li>\n            </ul>\n            <h3>Software Convergence</h3>\n            <ul class=\"department\">\n                <li id=\"kang\">Kang</li>\n                <li id=\"lim\">Lim</li>\n            </ul>\n        </div>\n        <script>\n            ?\n            for(let i=0; i<elements.length; i++) {\n                elements[i].style.color='red';\n            }\n        </script>\n    </body>\n</html>",
+    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 24번 라인에 들어갈 적절하지 않은 CSS를 고르세요.\nPlease choose the inappropriate CSS for the Line #24 on the HTML document to create the webpage (right).",
     "options": [
       {
         "text": "let elements = document.querySelectorAll('.department');",
@@ -332,7 +332,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2023_1_f_10.png",
-    "question": "다음 중 버튼을 클릭하면 Text의 색깔을 변경하는 웹페이지를 만들기 위해 8번 라인에 들어갈 것으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate element for the Line #8 on the HTML document to change a color of Text on the webpage by clicking the button.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Final Exam</title>\n    </head>\n    <body>\n        <h1 id=\"text\">Text</h1>\n        ?\n        <script>\n            function change_color(color) {\n                document.getElementById('text').style.color=color;\n            }\n        </script>\n    </body>\n</html>",
+    "question": "다음 중 버튼을 클릭하면 Text의 색깔을 변경하는 웹페이지를 만들기 위해 8번 라인에 들어갈 것으로 가장 적절한 것을 고르세요.\nPlease choose the most appropriate element for the Line #8 on the HTML document to change a color of Text on the webpage by clicking the button.",
     "options": [
       {
         "text": "<button src=\"change_color('red')\">Click</button>",
