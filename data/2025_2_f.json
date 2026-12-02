@@ -1,0 +1,335 @@
+[
+  {
+    "id": "2025_2_f_1",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nnum = '1' + '2'\nval = int(num)/3\nprint(val)",
+    "options": [
+      {
+        "text": "4.0",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "1.0",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      }
+    ],
+    "answers": "4.0",
+    "correctAnswerRate": null,
+    "explanation_kor": "'1' + '2'는 문자열 연결이므로 num = '12'이다. int('12') = 12이고 12 / 3 = 4.0이다. / 연산은 두 정수 사이에서도 float를 반환하므로 4가 아니라 4.0이 출력된다.",
+    "explanation_eng": "'1' + '2' is string concatenation, so num = '12'. int('12') = 12 and 12 / 3 = 4.0. / between two integers returns a float, so 4.0 (not 4) is printed."
+  },
+  {
+    "id": "2025_2_f_2",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nL1 = [1, (2,), {3}, [4]]\nL2 = L1.copy()\n\nL1[2] = 'ABC'\n\nL2[-1].remove(4)\n\nprint(L2)",
+    "options": [
+      {
+        "text": "[1, (2,), 'ABC', []]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, (2,), 'ABC', [4]]",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, (2,), {3}, None]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, (2,), {3}, []]",
+        "isCorrect": true
+      },
+      {
+        "text": "[1, 2, {3}, []]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, (2,), {3}, [4]]",
+        "isCorrect": false
+      }
+    ],
+    "answers": "[1, (2,), {3}, []]",
+    "correctAnswerRate": null,
+    "explanation_kor": "copy()는 얕은 복사다. L1[2] = 'ABC'는 L1의 칸만 바꾸므로 L2[2]는 {3} 그대로다. L2[-1]은 L1과 공유하는 리스트 [4]이며 remove(4)로 비워지므로 []가 된다. 결과: [1, (2,), {3}, []].",
+    "explanation_eng": "copy() is shallow. L1[2] = 'ABC' rebinds only L1's slot, so L2[2] stays {3}. L2[-1] is the inner list [4] shared with L1; remove(4) empties it. Output: [1, (2,), {3}, []]."
+  },
+  {
+    "id": "2025_2_f_3",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\na = [0]\n\nif a:\n    a.append(1)\nif a:\n    a.clear()\nif a:\n    a.append(2)\n\na.append(3)\n\nprint(sum(a))",
+    "options": [
+      {
+        "text": "[2, 3]",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": true
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "[3]",
+        "isCorrect": false
+      }
+    ],
+    "answers": "3",
+    "correctAnswerRate": null,
+    "explanation_kor": "[0]은 원소가 있는 리스트이므로 참 → 1 추가, a = [0, 1]. 두 번째 if도 참 → clear()로 a = []. 빈 리스트는 거짓이므로 세 번째 if는 건너뛴다. 이후 a.append(3)으로 a = [3], sum(a) = 3.",
+    "explanation_eng": "[0] is a non-empty list, so it is truthy → append 1, a = [0, 1]. The second if is truthy → clear() empties a. An empty list is falsy, so the third if is skipped. Then a.append(3) gives [3], and sum(a) = 3."
+  },
+  {
+    "id": "2025_2_f_4",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nclass C:\n    count = 0\n    def __init__(self, count=0):\n        C.count += 1\n\na = C()\nb = C()\nc = C()\n\nL = [a.count, b.count, c.count]\nprint(sum(L))",
+    "options": null,
+    "answers": "9",
+    "correctAnswerRate": "",
+    "explanation_kor": "__init__은 매개변수 count가 아니라 클래스 변수 C.count를 1씩 증가시킨다. 객체를 3개 만들면 C.count = 3이 된다. 인스턴스에는 count 속성이 없으므로 a.count, b.count, c.count는 모두 클래스 변수 3을 읽는다. sum([3, 3, 3]) = 9.",
+    "explanation_eng": "__init__ increments the class variable C.count (not the parameter count). After creating 3 objects, C.count = 3. The instances have no count attribute of their own, so a.count, b.count, and c.count all read the class variable 3. sum([3, 3, 3]) = 9."
+  },
+  {
+    "id": "2025_2_f_5",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nclass Food():\n    calorie = 0\n    def __init__(self, name):\n        self.name = name\n    def set_calorie(calorie):\n        if calorie<0:\n            Food.calorie=0\n        else:\n            Food.calorie=calorie\n\nclass Rice(Food):\n    pass\n\n\nf = Food('food')\nb = Rice('Bibimbop')\n\nFood.set_calorie(1000)\nRice.set_calorie(2000)\n\nprint(f.calorie, b.calorie)",
+    "options": [
+      {
+        "text": "0 0",
+        "isCorrect": false
+      },
+      {
+        "text": "2000 0",
+        "isCorrect": false
+      },
+      {
+        "text": "1000 2000",
+        "isCorrect": false
+      },
+      {
+        "text": "1000 1000",
+        "isCorrect": false
+      },
+      {
+        "text": "2000 2000",
+        "isCorrect": true
+      },
+      {
+        "text": "2000 1000",
+        "isCorrect": false
+      }
+    ],
+    "answers": "2000 2000",
+    "correctAnswerRate": null,
+    "explanation_kor": "set_calorie는 self 없이 정의되어 있지만 클래스 이름으로 호출(Food.set_calorie(1000))하면 일반 함수처럼 동작한다. 두 호출 모두 Food.calorie를 바꾸므로 최종적으로 Food.calorie = 2000이다. Rice는 Food를 상속할 뿐 자신의 calorie가 없고, f와 b도 인스턴스 속성 calorie가 없으므로 둘 다 Food.calorie(2000)를 읽는다. 출력: 2000 2000.",
+    "explanation_eng": "set_calorie has no self, but calling it through the class (Food.set_calorie(1000)) works like a plain function. Both calls assign Food.calorie, so it ends up as 2000. Rice has no calorie of its own, and neither f nor b has an instance attribute calorie, so both read Food.calorie (2000). Output: 2000 2000."
+  },
+  {
+    "id": "2025_2_f_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_f_6.png",
+    "question": "아래 코드의 실행 결과가 Park 20이 되도록 노란색 빈칸에 들어갈 수 있는 코드를 모두 고르세요. (모두 맞춰야 정답)\nSelect all expressions that can fill the yellow blank so that the code below prints Park 20. (You must select all correct answers.)\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, age):\n        super().__init__(?)\n        self.age = age\n\ns = Student('Park', 20)\n\nprint(s.name, s.age) # output: Park 20",
+    "options": [
+      {
+        "text": "self, name",
+        "isCorrect": false
+      },
+      {
+        "text": "Person, self, name",
+        "isCorrect": false
+      },
+      {
+        "text": "name",
+        "isCorrect": true
+      },
+      {
+        "text": "name, age",
+        "isCorrect": false
+      },
+      {
+        "text": "Student, name",
+        "isCorrect": false
+      },
+      {
+        "text": "'Park'",
+        "isCorrect": true
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "super().__init__()는 이미 self가 바인딩된 부모 메서드를 호출하므로 self를 다시 넘기면 안 되고, Person.__init__(self, name)에 맞춰 인자 하나만 전달해야 한다. name을 넣으면 전달받은 이름 'Park'이, 'Park'을 넣으면 문자열 'Park'이 self.name에 저장되어 둘 다 Park 20이 출력된다. (다만 'Park'은 어떤 이름으로 객체를 만들어도 항상 Park으로 고정되므로, 일반적인 코드로는 name이 올바른 작성법이다.) self, name / Person, self, name / name, age / Student, name은 인자 개수가 맞지 않아 TypeError가 발생한다.",
+    "explanation_eng": "super().__init__() calls the parent method with self already bound, so self must not be passed again; Person.__init__(self, name) expects exactly one more argument. With name, the received name 'Park' is stored; with 'Park', the literal string 'Park' is stored, so both print Park 20. ('Park' would fix the name regardless of the argument, so name is the proper way to write it in general.) self, name / Person, self, name / name, age / Student, name pass the wrong number of arguments and raise TypeError."
+  },
+  {
+    "id": "2025_2_f_7",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_f_7.png",
+    "question": "특정 폴더에 아래 두 개의 파일 (my.py와 main.py) 만 존재합니다.\nmain.py를 실행했을 때 30과 -10이 출력되도록 하려면 main.py의 노란색 네모칸에 어떤 코드가 들어가야할까요?\nThere are only two files, my.py and main.py, in a specific folder.\nWhat code should be placed in the yellow box in main.py so that it outputs 30 and -10 when executed?\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\ndef div(a, b):\n    return a/b\n\n[main.py]\n?\nn, k = 10, 20\n\nprint(m.add(n, k)) # 30\nprint(m.sub(n, k)) # -10",
+    "options": null,
+    "answers": "import my as m",
+    "correctAnswerRate": "",
+    "explanation_kor": "main.py에서 m.add(...), m.sub(...)로 호출하므로 my 모듈을 m이라는 이름으로 사용할 수 있어야 한다. 대표 정답은 별칭을 붙여 가져오는 import my as m이며, 실행하면 30과 -10이 한 줄씩 출력된다. (import my 후 m = my처럼 써도 결과는 같다.)",
+    "explanation_eng": "main.py calls m.add(...) and m.sub(...), so the module my must be available under the name m. The representative answer is import my as m, which prints 30 and -10 on separate lines. (import my followed by m = my gives the same result.)"
+  },
+  {
+    "id": "2025_2_f_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_f_8.png",
+    "question": "왼쪽 HTML을 실행하면 오른쪽 화면과 같이 나오도록 만들기 위해서 노란색 네모칸에 들어갈 값으로 알맞을 것을 모두 고르세요.\nSelect all values that should be placed in the yellow box so that the HTML code on the left produces the output shown on the right screen.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Demon Hunters</title>\n        <style>\n            ? {\n                color: blue;\n            }\n        </style>\n    </head>\n    <body>\n        <h1>Demon Hunters</h1>\n        <h2 id=\"group\">Groups</h2>\n        <div>\n            <h3>Huntrix</h3>\n            <ul>\n                <li class=\"huntrix\">Rumi</li>\n                <li class=\"huntrix\">Mira</li>\n                <li class=\"huntrix\">Joy</li>\n            </ul>\n        </div>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "huntrix",
+        "isCorrect": false
+      },
+      {
+        "text": "h3.ul",
+        "isCorrect": false
+      },
+      {
+        "text": "ul .li",
+        "isCorrect": false
+      },
+      {
+        "text": "#huntrix",
+        "isCorrect": false
+      },
+      {
+        "text": ".huntrix",
+        "isCorrect": true
+      },
+      {
+        "text": "li",
+        "isCorrect": true
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "오른쪽 화면에서는 세 개의 li(Rumi, Mira, Joy)만 파란색이다. .huntrix(클래스 선택자)와 li(태그 선택자)는 정확히 세 li를 선택한다. huntrix는 <huntrix> 태그를 찾고, h3.ul은 class가 ul인 h3를, ul .li는 ul 안의 class가 li인 요소를, #huntrix는 id가 huntrix인 요소를 찾으므로 모두 아무것도 선택하지 않는다.",
+    "explanation_eng": "Only the three li items (Rumi, Mira, Joy) are blue. .huntrix (class selector) and li (type selector) select exactly those. huntrix looks for a <huntrix> element, h3.ul for an h3 with class ul, ul .li for elements with class li inside ul, and #huntrix for id huntrix — none of them match anything."
+  },
+  {
+    "id": "2025_2_f_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_f_9.png",
+    "question": "웹 브라우저에서 Rumi만 빨간색으로 보이도록, 아래 HTML 코드의 노란색 빈칸에 들어갈 코드로 알맞은 것을 모두 고르세요.\nSelect all expressions that fit into the yellow blank in the HTML code below so that only Rumi appears in red on the web browser.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Demon Hunters</title>\n    </head>\n    <body>\n        <h1>Demon Hunters</h1>\n        <h2 id=\"group\">Groups</h2>\n        <div>\n            <h3>Huntrix</h3>\n            <ul>\n                <li class=\"huntrix\">Rumi</li>\n                <li class=\"huntrix\">Mira</li>\n                <li class=\"huntrix\">Joy</li>\n            </ul>\n        </div>\n        <script>\n            let e = ?\n            e.style.color = 'red';\n        </script>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "document.querySelectorAll('li')[0];",
+        "isCorrect": true
+      },
+      {
+        "text": "document.querySelector('.huntrix');",
+        "isCorrect": true
+      },
+      {
+        "text": "document.getElementsByTagName('li')",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementsByClassName('huntrix')[0];",
+        "isCorrect": true
+      },
+      {
+        "text": "document.getElementById('huntrix')",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelector('li');",
+        "isCorrect": true
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "e.style.color를 설정하려면 e가 Rumi 요소 하나여야 한다. querySelectorAll('li')[0], querySelector('.huntrix'), getElementsByClassName('huntrix')[0], querySelector('li')는 모두 첫 번째 li(Rumi)를 반환한다. getElementsByTagName('li')는 요소 묶음(HTMLCollection)을 반환하여 style 속성이 없으므로 에러가 난다. getElementById('huntrix')는 id가 huntrix인 요소가 없어 null을 반환하므로 에러가 난다.",
+    "explanation_eng": "To set e.style.color, e must be the single Rumi element. querySelectorAll('li')[0], querySelector('.huntrix'), getElementsByClassName('huntrix')[0], and querySelector('li') all return the first li (Rumi). getElementsByTagName('li') returns an HTMLCollection with no style property, causing an error. getElementById('huntrix') returns null because no element has that id, also causing an error."
+  },
+  {
+    "id": "2025_2_f_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_f_10.png",
+    "question": "웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 체크박스 버튼으로 Saja Boys 멤버 중 하나를 선택할 수 있습니다.\nJinu와 Abby를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 result.html으로 전송됩니다.\n이 때, 하단 그림의 URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\nWhen you open the HTML page in a web browser, you can choose one of the members using the checkbox buttons (as shown on the right).\nIf you select 'Jinu' and 'Abby' then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Saja Boys</h1>\n        <p>Who is your favorite member</p>\n        <form method=\"get\", action=\"result.html\">\n            <input type=\"checkbox\", name=\"member\", value=\"j\">\n            <label>Jinu</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"a\">\n            <label>Abby</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"m\">\n            <label>Mystery</label><br>\n            <input type=\"checkbox\", name=\"member\", value=\"r\">\n            <label>Romance</label><br><br>\n            <input type=\"submit\", value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "?member=j,a",
+        "isCorrect": false
+      },
+      {
+        "text": "?member=j+a",
+        "isCorrect": false
+      },
+      {
+        "text": "?member=Jinu&member=Abby",
+        "isCorrect": false
+      },
+      {
+        "text": "member=j&member=a&submit=Submit",
+        "isCorrect": false
+      },
+      {
+        "text": "?member=j&a",
+        "isCorrect": false
+      },
+      {
+        "text": "?member=j&member=a",
+        "isCorrect": true
+      }
+    ],
+    "answers": "?member=j&member=a",
+    "correctAnswerRate": null,
+    "explanation_kor": "GET 방식 form은 체크된 항목을 name=value 쌍으로 ? 뒤에 붙이고 &로 연결한다. 전송되는 값은 label 텍스트(Jinu, Abby)가 아니라 value 속성(j, a)이다. 같은 name을 가진 체크박스가 여러 개 선택되면 member=j&member=a처럼 각각 따로 전송된다. submit 버튼에는 name이 없으므로 쿼리에 포함되지 않는다.",
+    "explanation_eng": "A GET form appends checked items as name=value pairs after ?, joined by &. The submitted values are the value attributes (j, a), not the label text (Jinu, Abby). Multiple checked boxes with the same name are sent separately: member=j&member=a. The submit button has no name, so it is not included."
+  }
+]

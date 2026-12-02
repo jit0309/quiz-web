@@ -1,0 +1,414 @@
+[
+  {
+    "id": "2025_2_m_1",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_1.png",
+    "question": "Which of the following variables will result in a different value?\n다음 중 혼자 다른 값을 출력하는 변수는 무엇입니까?\n\nword = \"Golden\"\n\na = word.lower()\nb = word[:len(word)].lower()\nc = word[::].lower()\nd = word[0::].lower()\ne = word[:7:].lower()\nf = word[::1].lower()\ng = word[:2].lower() + word[3:].lower()\n\nprint(a, b, c, d, e, f, g)",
+    "options": [
+      {
+        "text": "d",
+        "isCorrect": false
+      },
+      {
+        "text": "f",
+        "isCorrect": false
+      },
+      {
+        "text": "c",
+        "isCorrect": false
+      },
+      {
+        "text": "g",
+        "isCorrect": true
+      },
+      {
+        "text": "e",
+        "isCorrect": false
+      },
+      {
+        "text": "a",
+        "isCorrect": false
+      },
+      {
+        "text": "b",
+        "isCorrect": false
+      }
+    ],
+    "answers": "g",
+    "correctAnswerRate": null,
+    "explanation_kor": "a~f는 모두 문자열 전체를 소문자로 만든 \"golden\"이다. b는 word[:6], c는 전체 슬라이싱, d는 0부터 끝까지, e는 word[:7](범위를 넘는 끝 인덱스는 가능한 만큼만 잘라냄), f는 스텝 1 전체다. g는 word[:2].lower() + word[3:].lower() = \"go\" + \"den\" = \"goden\"으로 인덱스 2의 'l'이 빠지므로 혼자 다르다.",
+    "explanation_eng": "a–f all produce \"golden\": b is word[:6], c is a full slice, d goes from 0 to the end, e is word[:7] (an out-of-range stop index just takes what exists), and f is a full slice with step 1. g is word[:2].lower() + word[3:].lower() = \"go\" + \"den\" = \"goden\", skipping the 'l' at index 2, so it is the only different value."
+  },
+  {
+    "id": "2025_2_m_2",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_2.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\nL1 = [0, [1], (2, 3)]\nL2 = L1.copy()\n\nL1.append(9)\nL1[1].append([2])\n\nprint(L2)",
+    "options": [
+      {
+        "text": "[0, [1, [2]], (2, 3), 9]",
+        "isCorrect": false
+      },
+      {
+        "text": "[0, [1], (2, 3), 9, [2]]",
+        "isCorrect": false
+      },
+      {
+        "text": "[0, [1, 2], (2, 3), 9]",
+        "isCorrect": false
+      },
+      {
+        "text": "[0, [1, [2]], (2, 3)]",
+        "isCorrect": true
+      },
+      {
+        "text": "[0, [1], (2, 3), 9, 2]",
+        "isCorrect": false
+      },
+      {
+        "text": "[0, [1, 2], (2, 3)]",
+        "isCorrect": false
+      }
+    ],
+    "answers": "[0, [1, [2]], (2, 3)]",
+    "correctAnswerRate": null,
+    "explanation_kor": "copy()는 얕은 복사이므로 L2는 L1과 별개의 리스트지만 내부 리스트 [1]은 공유한다. L1.append(9)는 L1에만 9를 추가하므로 L2에는 영향이 없다. L1[1].append([2])는 공유된 내부 리스트에 리스트 [2]를 원소로 추가하므로 L2[1]도 [1, [2]]가 된다. 결과: [0, [1, [2]], (2, 3)].",
+    "explanation_eng": "copy() is shallow: L2 is a separate list but shares the inner list [1]. L1.append(9) only affects L1. L1[1].append([2]) adds the list [2] to the shared inner list, so L2[1] becomes [1, [2]]. Output: [0, [1, [2]], (2, 3)]."
+  },
+  {
+    "id": "2025_2_m_3",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_3.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\nS = {1, 2, [(3, 4), 5]}\nprint(len(S))",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": true
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      }
+    ],
+    "answers": "Error",
+    "correctAnswerRate": null,
+    "explanation_kor": "집합의 원소는 해시 가능한(hashable) 객체여야 한다. 정수·문자열은 해시 가능하고, 튜플은 내부 원소가 모두 해시 가능할 때 해시 가능하다. 내장 list는 해시할 수 없으므로 리스트 [(3, 4), 5]를 원소로 넣어 집합을 만드는 순간 TypeError가 발생한다.",
+    "explanation_eng": "Set elements must be hashable. Ints and strings are hashable, and a tuple is hashable only if all its elements are. The built-in list is not hashable, so creating a set that contains the list [(3, 4), 5] raises TypeError."
+  },
+  {
+    "id": "2025_2_m_4",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_4.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\nL = [False]\n\nif L:\n    L.append(True)\nif L:\n    L.clear()\nif L:\n    L.append(False)\n\nprint(len(L))",
+    "options": [
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "0",
+        "isCorrect": true
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      }
+    ],
+    "answers": "0",
+    "correctAnswerRate": null,
+    "explanation_kor": "[False]는 원소가 있는 리스트이므로 참이다 → True 추가, L = [False, True]. 두 번째 if도 참 → clear()로 L = []. 빈 리스트는 거짓이므로 세 번째 if는 실행되지 않는다. len(L) = 0.",
+    "explanation_eng": "[False] is a non-empty list, so it is truthy → append True. The second if is also truthy → clear() empties L. An empty list is falsy, so the third if is skipped. len(L) = 0."
+  },
+  {
+    "id": "2025_2_m_5",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_5.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\nL = [[1], (2, 3), [4]]\nanswer = 0\n\nfor n in L:\n    if (len(n)==1) or (len(n)==2):\n        answer += n[0]\n    else:\n        break\n\nprint(answer)",
+    "options": [
+      {
+        "text": "7",
+        "isCorrect": true
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      }
+    ],
+    "answers": "7",
+    "correctAnswerRate": null,
+    "explanation_kor": "각 원소의 길이는 1, 2, 1이므로 모두 if 조건을 만족하고 break는 실행되지 않는다. 각 원소의 첫 값을 더하면 1 + 2 + 4 = 7.",
+    "explanation_eng": "The element lengths are 1, 2, 1, so every element satisfies the if condition and break never runs. Adding each element's first value gives 1 + 2 + 4 = 7."
+  },
+  {
+    "id": "2025_2_m_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_6.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\nn = 1\nwhile n<3:\n    for m in range(1, 5):\n        n += m\n\nprint(n)",
+    "options": [
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "11",
+        "isCorrect": true
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "7",
+        "isCorrect": false
+      },
+      {
+        "text": "Infinite Loop",
+        "isCorrect": false
+      },
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      }
+    ],
+    "answers": "11",
+    "correctAnswerRate": null,
+    "explanation_kor": "while 조건은 for문이 끝난 뒤에야 다시 검사된다. 첫 반복에서 for문이 m = 1, 2, 3, 4를 모두 더해 n = 1 + 10 = 11이 된다. 11 < 3은 거짓이므로 while이 종료되고 11이 출력된다.",
+    "explanation_eng": "The while condition is checked again only after the for loop finishes. In the first pass, the for loop adds m = 1, 2, 3, 4, so n = 1 + 10 = 11. 11 < 3 is false, so the loop ends and 11 is printed."
+  },
+  {
+    "id": "2025_2_m_7",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_7.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func(a, b):\n    if a>b:\n        return a-b\n    else:\n        return a+b\n    return None\n\nresult = func([1, 2])\nprint(result)",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "-1",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": true
+      },
+      {
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "answers": "Error",
+    "correctAnswerRate": null,
+    "explanation_kor": "func는 매개변수 a, b 두 개를 받도록 정의되어 있지만 func([1, 2])는 리스트 하나만 전달한다. 따라서 TypeError: func() missing 1 required positional argument: 'b'가 발생한다. (func(*[1, 2])였다면 3이 출력되었을 것이다.)",
+    "explanation_eng": "func requires two parameters a and b, but func([1, 2]) passes only one argument (a list). This raises TypeError: func() missing 1 required positional argument: 'b'. (func(*[1, 2]) would have printed 3.)"
+  },
+  {
+    "id": "2025_2_m_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_8.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func1(a, b):\n    return a, b\n\ndef func2(c, d):\n    return c, d\n\nresult = func1(1, 2) + func2(2, 1)\nprint(set(result))",
+    "options": [
+      {
+        "text": "{(2, 1)}",
+        "isCorrect": false
+      },
+      {
+        "text": "{(1, 2), (2, 1)}",
+        "isCorrect": false
+      },
+      {
+        "text": "{(1, 2)}",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "{1, 2}",
+        "isCorrect": true
+      },
+      {
+        "text": "None",
+        "isCorrect": false
+      },
+      {
+        "text": "{1, 2, 2, 1}",
+        "isCorrect": false
+      }
+    ],
+    "answers": "{1, 2}",
+    "correctAnswerRate": null,
+    "explanation_kor": "두 함수는 튜플 (1, 2)와 (2, 1)을 반환하고, + 연산으로 이어 붙여 result = (1, 2, 2, 1)이 된다. set()이 중복을 제거하여 원소 1과 2를 가진 집합 {1, 2}가 출력된다.",
+    "explanation_eng": "The functions return the tuples (1, 2) and (2, 1); + concatenates them into (1, 2, 2, 1). set() removes duplicates, producing the set with elements 1 and 2, printed as {1, 2}."
+  },
+  {
+    "id": "2025_2_m_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_9.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func(*L):\n    for n in L:\n        if n==1:\n            return 1\n        elif n==2:\n            return 2\n        elif n==3:\n            return 3\n        elif n==4:\n            return 4\n\narg = [(1,), 2, 3, 4]\nprint(func(arg))",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": true
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "(None,)",
+        "isCorrect": false
+      }
+    ],
+    "answers": "None",
+    "correctAnswerRate": null,
+    "explanation_kor": "func(arg)는 리스트 전체를 하나의 인자로 넘기므로 L = ([(1,), 2, 3, 4],)이다. 유일한 반복 값 n은 리스트 [(1,), 2, 3, 4]이고 1~4 어느 것과도 같지 않다. 어떤 return도 실행되지 않고 함수가 끝나므로 None이 반환된다.",
+    "explanation_eng": "func(arg) passes the whole list as one argument, so L = ([(1,), 2, 3, 4],). The only n is the list itself, which equals none of 1–4. No return statement runs, so the function returns None."
+  },
+  {
+    "id": "2025_2_m_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_2_m_10.png",
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func(a, *b, **c):\n    return a+sum(b)\n\nresult = func(1, 2, 3, b=4, c=5)\nprint(result)",
+    "options": [
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": true
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "9",
+        "isCorrect": false
+      }
+    ],
+    "answers": "6",
+    "correctAnswerRate": null,
+    "explanation_kor": "a = 1, *b는 나머지 위치 인자를 모아 b = (2, 3), **c는 키워드 인자를 모아 c = {'b': 4, 'c': 5}가 된다. (키워드 b=4는 매개변수 *b와 이름이 같아도 **c로 들어간다.) a + sum(b) = 1 + 5 = 6.",
+    "explanation_eng": "a = 1, *b collects the remaining positional args as (2, 3), and **c collects the keyword args as {'b': 4, 'c': 5} (the keyword b=4 goes into **c even though *b shares its name). a + sum(b) = 1 + 5 = 6."
+  }
+]

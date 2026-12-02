@@ -6,7 +6,7 @@
     "tags": [
       "if"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nL1 = [1, 2, [3]]  \nL2 = L1.copy()\n \nif 3 in L1:\n    L1[2].append(4)\nelse:\n    L1[2].append([4])\n \nprint(L2)",
+    "question": "Please choose the most appropriate output for the code.\n\nL1 = [1, 2, [3]]\nL2 = L1.copy()\n\nif 3 in L1:\n    L1[2].append(4)\nelse:\n    L1[2].append([4])\n\nprint(L2)",
     "options": [
       {
         "text": "[1, 4, [3]]",
@@ -37,8 +37,8 @@
         "isCorrect": true
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "[1, 2, [3, [4]]]",
+    "correctAnswerRate": null,
     "explanation_kor": "L1은 [1, 2, [3]] 이므로 최상위 원소는 1, 2, [3]이고, 정수 3은 리스트 L1 안에 직접 포함되어 있지 않아 if 3 in L1 조건은 거짓입니다. 따라서 else 블록이 실행되어 L1[2].append([4])가 호출되고, 내부 리스트 [3]이 [3, [4]]로 바뀝니다. L2 = L1.copy()는 얕은 복사이므로 바깥 리스트만 새로 만들고 내부 리스트는 공유하므로, L1[2]의 변경이 그대로 L2[2]에도 반영됩니다. 따라서 L2는 [1, 2, [3, [4]]]가 되어 이것이 출력됩니다.",
     "explanation_eng": "L1 is [1, 2, [3]], so the top-level elements are 1, 2, and [3]; the integer 3 is not directly in L1, so the condition if 3 in L1 is False. Thus the else block executes, calling L1[2].append([4]), which changes the inner list from [3] to [3, [4]]. Since L2 = L1.copy() is a shallow copy, it creates a new outer list but shares the same inner list, so the change to L1[2] is also seen in L2[2]. Therefore L2 becomes [1, 2, [3, [4]]], which is what gets printed."
   },
@@ -50,7 +50,7 @@
       "while",
       "if"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\ntotal = 0  \nn = 0\n \nwhile n < 4:\n    n += 1\n    if n % 2 == 0:\n        continue\n    else:\n        total += n\n \nprint(total)",
+    "question": "Please choose the most appropriate output for the code.\n\ntotal = 0\nn = 0\nwhile n < 4:\n    n += 1\n\n    if n%2==0:\n        continue\n    else:\n        total += n\n\n\nprint(total)",
     "options": [
       {
         "text": "RecursionError",
@@ -77,12 +77,12 @@
         "isCorrect": false
       },
       {
-        "text": "3 ",
+        "text": "3",
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "4",
+    "correctAnswerRate": null,
     "explanation_kor": "n은 0에서 시작해 while n < 4 반복마다 1씩 증가합니다. 짝수일 때(n % 2 == 0)에는 continue로 인해 total에 더하지 않고 다음 반복으로 넘어갑니다. 따라서 n이 1일 때 total = 1, n이 3일 때 total = 1 + 3 = 4가 되고, n이 2와 4일 때는 더하지 않습니다. 반복이 끝난 뒤 total은 4이므로 출력은 4입니다.",
     "explanation_eng": "n starts at 0 and is incremented by 1 in each iteration of the while n < 4 loop. When n is even (n % 2 == 0), continue skips adding to total. Thus, when n = 1, total becomes 1; when n = 3, total becomes 1 + 3 = 4. For n = 2 and n = 4, total is not changed. After the loop ends, total is 4, so the output is 4."
   },
@@ -93,7 +93,7 @@
     "tags": [
       "function"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\ndef func1():\n    a = [0]\n    def func2():\n        global a\n        a += [2]\n    func2()\n    return [3]\n \na = [1]\nfunc1()\nprint(a)",
+    "question": "Please choose the most appropriate output for the code.\n\ndef func1( ):\n    a = [0]\n\n    def func2( ):\n        global a\n        a += [2]\n    func2( )\n    return [3]\n\na = [1]\nfunc1( )\nprint(a)",
     "options": [
       {
         "text": "[0, 2]",
@@ -124,8 +124,8 @@
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "[1, 2]",
+    "correctAnswerRate": null,
     "explanation_kor": "전역 변수 a는 처음에 [1]로 정의됩니다. func1 안에서 a = [0]은 지역 변수 a를 새로 만드는 것이고, 내부의 func2에서는 global a를 사용하므로 전역 변수 a를 참조합니다. func2에서 a += [2]는 전역 리스트 a에 2를 추가하여 [1, 2]로 만듭니다. func1이 반환하는 [3]은 사용되지 않으며, 마지막에 print(a)는 전역 변수 a를 출력하므로 결과는 [1, 2]입니다.",
     "explanation_eng": "The global variable a is initially [1]. Inside func1, the assignment a = [0] creates a new local variable a, while the inner func2 declares global a, so it refers to the global variable. In func2, the statement a += [2] modifies the global list a in place, changing it to [1, 2]. The return value [3] from func1 is ignored. Therefore, print(a) prints the global a, which is [1, 2]."
   },
@@ -137,7 +137,7 @@
       "class",
       "function"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass Group:\n    members = ['Park']\n    def __init__(self, members):\n        self.members = members\n \n    @classmethod\n    def get_members(self):\n        return self.members\n \ng = Group(['Lee'])\ng.members.append('Kim')\nprint(g.get_members())",
+    "question": "Please choose the most appropriate output for the code.\n\nclass Group:\n\n    members = ['Park']\n\n    def __init__(self, members):\n        self.members = members\n\n    @classmethod\n    def get_members(self):\n        return self.members\n\n\ng = Group(['Lee'])\ng.members.append('Kim')\n\nprint(g.get_members())",
     "options": [
       {
         "text": "['Park']",
@@ -168,8 +168,8 @@
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "['Park']",
+    "correctAnswerRate": null,
     "explanation_kor": "Group.members는 클래스 변수로 ['Park']으로 정의됩니다. 생성자에서 self.members = members를 통해 인스턴스 변수 members에 ['Lee']가 저장되고, 이후 g.members.append('Kim')으로 인스턴스 변수는 ['Lee', 'Kim']이 됩니다. 그러나 get_members는 @classmethod로 정의되어 있어 첫 번째 인자로 인스턴스가 아니라 클래스 Group을 받습니다. 따라서 self.members는 클래스 변수 Group.members를 가리키며, 이는 여전히 ['Park']입니다. 따라서 출력 결과는 ['Park']입니다.",
     "explanation_eng": "Group.members is a class variable initialized as ['Park']. In the constructor, self.members = members creates an instance attribute members with ['Lee'], and g.members.append('Kim') modifies this instance list to ['Lee', 'Kim']. However, get_members is defined as a @classmethod, so its first parameter receives the class Group, not the instance. Thus, self.members inside get_members refers to the class attribute Group.members, which remains ['Park']. Therefore, the printed result is ['Park']."
   },
@@ -181,7 +181,7 @@
       "class",
       "function"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass Shape():\n    def __init__(self):\n        self.width = 5\n        self.height = 5\n    def get_area(self):\n        return self.width * self.height / 2\n \nclass Triangle(Shape):\n    def __init__(self, w, h):\n        self.width = w\n        self.height = h\n    def __add__(self, other):\n        return self.get_area() + other.get_area()\n \nt1 = Triangle(10, 10)\nt2 = Triangle(10, 10)\nprint(t1 + t2)",
+    "question": "Please choose the most appropriate output for the code.\n\nclass Shape():\n\n    def __init__(self):\n        self.width = 5\n        self.height = 5\n\n    def get_area(self):\n        return self.width*self.height/2\n\n\nclass Triangle(Shape):\n\n    def __init__(self, w, h):\n        self.width = w\n        self.height = h\n\n    def __add__(self, other):\n        return self.get_area() + other.get_area()\n\n\nt1 = Triangle(10, 10)\nt2 = Triangle(10, 10)\nprint(t1+t2)",
     "options": [
       {
         "text": "25.0",
@@ -212,51 +212,24 @@
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "100.0",
+    "correctAnswerRate": null,
     "explanation_kor": "Shape 클래스의 get_area 메서드는 self.width * self.height / 2를 반환합니다. Triangle은 Shape를 상속하지만 자신의 __init__에서 width와 height를 각각 전달받은 w, h로 설정하므로, t1과 t2의 가로, 세로는 모두 10입니다. 따라서 각 삼각형의 넓이는 10 * 10 / 2 = 50.0이고, __add__ 메서드는 self.get_area() + other.get_area()를 반환하므로 50.0 + 50.0 = 100.0이 됩니다. 따라서 출력 결과는 100.0입니다.",
     "explanation_eng": "The Shape class's get_area method returns self.width * self.height / 2. Triangle inherits from Shape but its own __init__ sets width and height to the given w and h. Thus for t1 and t2, both have width = 10 and height = 10, so each area is 10 * 10 / 2 = 50.0. The __add__ method returns self.get_area() + other.get_area(), so the sum is 50.0 + 50.0 = 100.0. Therefore, the printed result is 100.0."
   },
   {
     "id": "2024_2_f_6",
-    "type": "mcq",
+    "type": "saq",
     "language": "python",
     "tags": [
       "class"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass Person():\n    count = 0\n \n    def __init__(self):\n        Person.count += 1\n \np1 = Person()\np2 = Person()\nval = sum([p1.count, p2.count, Person.count])\nprint(val)",
-    "options": [
-      {
-        "text": "6",
-        "isCorrect": true
-      },
-      {
-        "text": "2",
-        "isCorrect": false
-      },
-      {
-        "text": "3",
-        "isCorrect": false
-      },
-      {
-        "text": "4",
-        "isCorrect": false
-      },
-      {
-        "text": "0",
-        "isCorrect": false
-      },
-      {
-        "text": "Error",
-        "isCorrect": false
-      }
-    ],
-    "answers": [
-      "6"
-    ],
-    "correctAnswerRate": 0,
-    "explanation_kor": "Person.count는 인스턴스가 생성될 때마다 1씩 증가하는 클래스 변수다. 그래서 p1과 p2 두 객체를 생성하면 Person.count의 값은 2가 된다. 또한 p1.count와 p2.count도 동일한 클래스 변수 Person.count를 참조하므로 둘 다 2의 값을 가진다. 결과적으로 [2, 2, 2]를 합산하면 6이 출력된다.",
-    "explanation_eng": "Person.count is a class variable that increases by 1 each time an instance is created. Therefore, when the two objects p1 and p2 are created, the value of Person.count becomes 2. Since p1.count and p2.count both refer to the same class variable Person.count, they each also have the value 2. As a result, adding the three values [2, 2, 2] produces the final output of 6."
+    "question": "Please choose the most appropriate output for the code.\n\nclass Person():\n    count = 0\n\n    def __init__(self):\n        Person.count += 1\n\n\np1 = Person()\np2 = Person()\n\nval = sum( [p1.count, p2.count, Person.count] )\nprint(val)",
+    "options": null,
+    "answers": "6",
+    "correctAnswerRate": "",
+    "explanation_kor": "count는 클래스 변수이며, 객체를 만들 때마다 __init__에서 Person.count가 1씩 증가한다. 객체 2개를 만들었으므로 Person.count = 2이다. p1, p2에는 인스턴스 변수 count가 없으므로 p1.count, p2.count도 클래스 변수 2를 읽는다. sum([2, 2, 2]) = 6.",
+    "explanation_eng": "count is a class variable; each __init__ call increments Person.count. After two objects, Person.count = 2. p1 and p2 have no instance attribute count, so p1.count and p2.count also read the class variable 2. sum([2, 2, 2]) = 6."
   },
   {
     "id": "2024_2_f_7",
@@ -266,7 +239,8 @@
       "class",
       "function"
     ],
-    "question": "Please choose the most appropriate code to fill in the white box so that the code prints \"Hello.\"\n\nclass A():\n    def hello(self):\n        return \"Hello\"\n \nclass B(A):\n    def hello(self):\n        return super().hello()\n \nb = B()\nprint(b.hello())",
+    "image": "data/img/2024_2_f_7.png",
+    "question": "Please choose the most appropriate code to fill in the white box so that the code prints \"Hello.\"\n다음 코드가 \"Hello\" 를 출력하도록 만들기 위해, 흰색 박스에 들어갈 값으로 가장 알맞은 것을 고르세요.\n\nclass A():\n    def hello(self):\n        return \"Hello\"\n\nclass B(A):\n    def hello(self):\n        return ?.hello()\n\nb = B()\nprint(b.hello())",
     "options": [
       {
         "text": "B",
@@ -297,9 +271,148 @@
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "super()",
+    "correctAnswerRate": null,
     "explanation_kor": "클래스 B는 클래스 A를 상속하며, B.hello에서 부모 클래스 A의 hello 메서드를 호출해야 \"Hello\"가 반환된다. Python 3에서 부모 메서드를 호출하는 올바른 방법은 super()를 사용해 super().hello()처럼 작성하는 것이다. 따라서 빈칸에는 super()가 들어가야 하며, b나 A 등은 인스턴스나 클래스 자체를 가리켜서 바로 올바른 메서드 호출을 보장하지 못한다.",
     "explanation_eng": "Class B inherits from class A, and inside B.hello we need to call the parent class A's hello method to return \"Hello\". In Python 3, the correct way to call the parent method is to use super(), writing super().hello(). Therefore, the blank should be filled with super(). Using B, A, or b would not correctly refer to the parent method in this context."
+  },
+  {
+    "id": "2024_2_f_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2024_2_f_8.png",
+    "question": "Please choose the inappropriate code to fill in the white box (Line 6) so that 'Karina' appears in red on the web browser.\nKarina 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 6)에 들어갈 값으로 적절하지 않은 것을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n        <style>\n            ?\n        </style>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": ".korea #leader {color: red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "div#leader {color: red;}",
+        "isCorrect": true
+      },
+      {
+        "text": ".korea>#leader {color: red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "p#leader {color:red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "#member #leader {color: red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "#leader {color: red;}",
+        "isCorrect": false
+      }
+    ],
+    "answers": "div#leader {color: red;}",
+    "correctAnswerRate": null,
+    "explanation_kor": "Karina는 <p id=\"leader\">이며 div.korea의 자식, div#member의 자손이다. .korea #leader, .korea>#leader, p#leader, #member #leader, #leader는 모두 이 p 요소를 선택하므로 Karina가 빨간색이 된다. div#leader는 'id가 leader인 div'를 찾는데, id=\"leader\"는 div가 아니라 p에 있으므로 아무것도 선택하지 않는다. 따라서 적절하지 않은 것은 div#leader이다.",
+    "explanation_eng": "Karina is <p id=\"leader\">, a child of div.korea and a descendant of div#member. .korea #leader, .korea>#leader, p#leader, #member #leader, and #leader all select that p, turning Karina red. div#leader looks for a div with id leader, but the id is on a p, so it matches nothing. The inappropriate one is div#leader."
+  },
+  {
+    "id": "2024_2_f_9",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2024_2_f_9.png",
+    "question": "Please write the appropriate code to fill in the white box (Line 21) so that 'Ningning' appears in red on the web browser.\n(I will mannually evaluate this questions.  If it works, you will get 2 points)\nNingning 글자가 빨간색이 되도록 하기 위해, 하얀 박스(Line 21)에 들어갈 값으로 적절한 값을 쓰세요.\n(제대로 된 답을 적었는데도 틀렸다고 뜨더라도 당황하지 말고 저한테 연락주세요. 브라우저에서 제대로 동작하면 맞다고 수정해드립니다)\n\n<힌트: 아래 5가지중 하나를 잘 활용하세요 | Hint: you can use one of the followings>\n- document.getElementById\n- document.getElementsByClassName\n- document.getElementsByTagName\n- document.querySelector\n- document.querySelectorAll\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n        <script>\n            let e = ?[3];\n            e.style.color = 'red';\n        </script>\n    </body>\n</html>",
+    "options": null,
+    "answers": "document.getElementsByTagName('p')",
+    "correctAnswerRate": "",
+    "explanation_kor": "빈칸 표현식에 [3]을 적용한 결과가 Ningning의 <p> 요소이거나, 색을 상속시킬 수 있는 조상 요소여야 한다. p 요소는 Karina, Winter, Giselle, Ningning 순서이므로 document.getElementsByTagName('p') 또는 document.querySelectorAll('p')의 [3]이 Ningning이다. div 요소는 #member, .korea, .japan, .china 순서이므로 document.getElementsByTagName('div') 또는 document.querySelectorAll('div')의 [3]은 div.china가 되어 그 안의 Ningning이 빨간색으로 상속된다. 이 네 가지 모두 정답이다(원래 시험에서도 수동 채점).",
+    "explanation_eng": "Applying [3] to the blank expression must yield Ningning's <p> element or an ancestor from which it inherits the color. The p elements are Karina, Winter, Giselle, Ningning, so document.getElementsByTagName('p')[3] or document.querySelectorAll('p')[3] is Ningning. The div elements are #member, .korea, .japan, .china, so document.getElementsByTagName('div')[3] or document.querySelectorAll('div')[3] is div.china, and Ningning inherits the red color. All four are correct (the original exam was graded manually)."
+  },
+  {
+    "id": "2024_2_f_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2024_2_f_10.png",
+    "question": "Please choose all the appropriate code to fill in the white box so that only 'Karina' and 'Winter' appear in red on the web browser (The answer may be just one, or there may be more than one. You must find all of them to get points).\n웹 브라우저에서 'Karina'와 'Winter'만 빨간색으로 보이게 만들기 위해, 흰색 박스에 들어갈 값으로 알맞은 것을 모두 고르세요 (정답은 하나일 수도 있고 여러개일 수도 있습니다. 모두 맞춰야 정답입니다).\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <div id=\"member\">\n            <div class=\"korea\">\n                <p id=\"leader\">Karina</p>\n                <p>Winter</p>\n            </div>\n            <div class=\"japan\">\n                <p>Giselle</p>\n            </div>\n            <div class=\"china\">\n                <p>Ningning</p>\n            </div>\n        </div>\n        <script>\n            let element = ?\n            for (let e of element) {\n                e.style.color = 'red';\n            }\n        </script>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "document.getElementsByClassName('.korea');",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelector('div');",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelectorAll('.korea>p');",
+        "isCorrect": true
+      },
+      {
+        "text": "document.querySelector('.korea');",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementsByTagName('div');",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelectorAll('.korea');",
+        "isCorrect": true
+      },
+      {
+        "text": "document.getElementById('member');",
+        "isCorrect": false
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "for...of로 반복하므로 빈칸은 반복 가능한 요소 목록이어야 하고, 결과적으로 Karina와 Winter만 빨간색이 되어야 한다. querySelectorAll('.korea>p')는 Karina와 Winter의 p를 직접 선택한다. querySelectorAll('.korea')는 div.korea 하나를 담은 목록이며, 그 div가 빨간색이 되면 안의 Karina·Winter가 색을 상속한다. getElementsByClassName('.korea')는 클래스 이름에 점을 붙여 아무것도 찾지 못한다. querySelector('div'), querySelector('.korea'), getElementById('member')는 요소 하나를 반환해 for...of로 반복할 수 없으므로 에러가 난다. getElementsByTagName('div')는 모든 div를 선택해 네 명 모두 빨간색이 된다.",
+    "explanation_eng": "The loop uses for...of, so the blank must be an iterable collection, and only Karina and Winter should turn red. querySelectorAll('.korea>p') selects their two p elements directly. querySelectorAll('.korea') is a list containing div.korea; making that div red lets Karina and Winter inherit the color. getElementsByClassName('.korea') includes a dot in the class name and matches nothing. querySelector('div'), querySelector('.korea'), and getElementById('member') return a single element, which is not iterable, so the loop throws. getElementsByTagName('div') selects every div and turns all four members red."
+  },
+  {
+    "id": "2024_2_f_11",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2024_2_f_11.png",
+    "question": "Imagine that you selected Giselle and Ningning from the following HTML, and clicked the 'Submit' button.\nThen, the web browser will move to result.html.\nPlease choose the most appropriate code to fill in the white box right after result.html on thr URL bar.\n아래 HTML 문서에서 Giselle 과 Ningning을 선택하고 Submit 버튼을 클릭했다고 칩시다.\n그럼 웹 브라우저는 result.html 페이지로 이동하게 될 겁니다.\n이 때 브라우저 URL 바에서 result.html에 뒤이어 흰색 박스에 들어갈 가장 적절한 값을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>aespa</h1>\n        <form method=\"get\" action=\"result.html\">\n            <input type=\"checkbox\" name=\"aespa\" value=\"k\">\n            <label>Karina</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"w\">\n            <label>Winter</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"g\">\n            <label>Giselle</label><br>\n            <input type=\"checkbox\" name=\"aespa\" value=\"n\">\n            <label>Ningning</label><br>\n            <br>\n            <input type=\"submit\" value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "$checkbox=g&checkbox=n",
+        "isCorrect": false
+      },
+      {
+        "text": "?checkbox=g&checkbox=n",
+        "isCorrect": false
+      },
+      {
+        "text": "$aespa=g&aespa=n",
+        "isCorrect": false
+      },
+      {
+        "text": "?aespa=g&aespa=n",
+        "isCorrect": true
+      },
+      {
+        "text": "?g=Giselle&n=Ningning",
+        "isCorrect": false
+      },
+      {
+        "text": "?aespa=Giselle&aespa=Ningning",
+        "isCorrect": false
+      },
+      {
+        "text": "$aespa=g&n",
+        "isCorrect": false
+      },
+      {
+        "text": "?aespa=g&n",
+        "isCorrect": false
+      }
+    ],
+    "answers": "?aespa=g&aespa=n",
+    "correctAnswerRate": null,
+    "explanation_kor": "GET 방식 form은 체크된 입력값을 ? 뒤에 name=value 쌍으로 붙이고, 여러 값은 &로 연결한다. 이름은 name 속성(aespa), 값은 value 속성(g, n)이며 label 텍스트(Giselle, Ningning)가 아니다. 같은 name의 체크박스를 여러 개 선택하면 aespa=g&aespa=n처럼 각각 전송된다. submit 버튼에는 name이 없어 포함되지 않는다.",
+    "explanation_eng": "A GET form appends checked inputs after ? as name=value pairs joined by &. The key is the name attribute (aespa) and the values are the value attributes (g, n), not the labels (Giselle, Ningning). Multiple checked boxes with the same name are sent separately: aespa=g&aespa=n. The submit button has no name, so it is omitted."
   }
 ]

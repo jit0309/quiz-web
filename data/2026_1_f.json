@@ -1,0 +1,266 @@
+[
+  {
+    "id": "2026_1_f_1",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "What is the expected output of the following code?\n아래 코드가 출력할 값으로 알맞은 값은 무엇입니까?\n\na = 1\nb = 2\nc = 3\nprint(c / a + b)",
+    "options": null,
+    "answers": "5.0",
+    "correctAnswerRate": "",
+    "explanation_kor": "나눗셈이 덧셈보다 먼저 계산된다. c / a = 3 / 1 = 3.0이고 b(2)를 더하면 5.0이다. Python 3에서 두 정수의 / 연산 결과는 float이므로 5.0이 출력된다.",
+    "explanation_eng": "Division is evaluated first: c / a = 3.0, then adding b (2) gives 5.0. In Python 3, / between two integers returns a float, so 5.0 is printed."
+  },
+  {
+    "id": "2026_1_f_2",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "What is the expected output of the following code?\n아래 코드가 출력할 값으로 알맞은 값은 무엇입니까?\n\ndef func(s, i, f):\n    return f(s, i)\n\nresult = func(\"hello\", 2, lambda x, y: x[y::-1])\nprint(result)",
+    "options": null,
+    "answers": "leh",
+    "correctAnswerRate": "",
+    "explanation_kor": "func는 전달받은 함수 f에 s와 i를 넘겨 호출한다. 람다는 x[y::-1], 즉 \"hello\"[2::-1]을 계산한다. 인덱스 2('l')부터 시작해 역방향으로 처음까지 가므로 'l', 'e', 'h' → 'leh'.",
+    "explanation_eng": "func calls the passed function f with s and i. The lambda computes \"hello\"[2::-1]: starting at index 2 ('l') and stepping backwards to the start gives 'l', 'e', 'h' → 'leh'."
+  },
+  {
+    "id": "2026_1_f_3",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "What is the expected output of the following code?\n아래 코드가 출력할 값으로 알맞은 값은 무엇입니까?\n\na = 10\n\ndef func1(a):\n    a = 0\n\n    def func2():\n        global a\n        a += 1\n\n    a = 1\n    func2()\n    return a\n\nresult = func1(a)\nprint(a)",
+    "options": null,
+    "answers": "11",
+    "correctAnswerRate": "",
+    "explanation_kor": "func2 안의 global a는 func1의 지역 변수 a가 아니라 모듈 전역 변수 a(10)를 가리킨다. 따라서 func2()가 전역 a를 11로 바꾼다. func1 안의 a(매개변수, 0, 1)는 지역 변수라 전역에 영향이 없다. print(a)는 전역 a를 출력하므로 11.",
+    "explanation_eng": "global a inside func2 refers to the module-level a (10), not func1's local a. So func2() changes the global a to 11. The a inside func1 (parameter, then 0, then 1) is local and does not affect the global. print(a) prints the global a: 11."
+  },
+  {
+    "id": "2026_1_f_4",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_4.png",
+    "question": "Which of the following expressions best fit into the blank (yellow box) to correctly complete the code? Please select all applicable answers.\nNote: There may be one or more correct answers. To receive a 1 point, you must select all the correct choices.\n아래 코드의 빈칸(노란색 박스)에 들어갈 코드로 가장 알맞은 것을 모두 고르시오.\n주의: 정답은 1개일 수도 있고 2개 이상일 수도 있습니다. 정답을 모두 정확하게 선택해야 점수가 인정됩니다.\n\nclass A:\n    def __init__(self):\n        self.value = \"A\"\n\nclass B(A):\n    def __init__(self):\n        self.value = \"B\"\n\nclass C(B):\n    def __init__(self):\n        ?\n\nc = C()\nprint(c.value) # A",
+    "options": [
+      {
+        "text": "super(B, self).__init__()",
+        "isCorrect": true
+      },
+      {
+        "text": "super(C, self).__init__()",
+        "isCorrect": false
+      },
+      {
+        "text": "super().__init__()",
+        "isCorrect": false
+      },
+      {
+        "text": "super(B).__init__(self)",
+        "isCorrect": false
+      },
+      {
+        "text": "super(A, self).__init__()",
+        "isCorrect": false
+      },
+      {
+        "text": "super(A).__init__(self)",
+        "isCorrect": false
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "출력이 A가 되려면 C에서 B의 __init__을 건너뛰고 A의 __init__을 호출해야 한다. super(B, self)는 MRO(C → B → A → object)에서 B 다음 클래스인 A부터 탐색하므로 A.__init__이 호출되어 'A'가 된다. super(C, self)와 super()는 B.__init__을 호출하여 'B'. super(A, self)는 object.__init__을 호출해 value가 설정되지 않아 AttributeError. super(B)와 super(A)처럼 두 번째 인자 없이 만든 super 객체에 __init__(self)를 호출하면 TypeError가 발생한다. 따라서 정답은 super(B, self).__init__() 하나다.",
+    "explanation_eng": "To print A, C must skip B's __init__ and call A's. super(B, self) starts the lookup after B in the MRO (C → B → A → object), so A.__init__ runs and value becomes 'A'. super(C, self) and super() call B.__init__ ('B'). super(A, self) calls object.__init__, so value is never set (AttributeError). Calling __init__(self) on an unbound super(B) or super(A) raises a TypeError. The only correct answer is super(B, self).__init__()."
+  },
+  {
+    "id": "2026_1_f_5",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_5.png",
+    "question": "What is the expected output of the following code?\n아래 코드의 실행 결과로 가장 알맞은 보기를 고르시오.\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n\n    def __add__(self, other):\n        return self + other\n\n    def __str__(self):\n        return \"OhMyGodError\"\n\ntry:\n    n1 = Num(5)\n    n2 = Num(0)\n    result = n1 + n2\nexcept ZeroDivisionError:\n    result = \"ZeroDivisionError\"\nexcept:\n    result = \"Error\"\nfinally:\n    print(result)",
+    "options": [
+      {
+        "text": "Error",
+        "isCorrect": true
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "ZeroDivisionError",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "text": "50",
+        "isCorrect": false
+      }
+    ],
+    "answers": "Error",
+    "correctAnswerRate": null,
+    "explanation_kor": "__add__ 안의 self + other는 다시 __add__를 호출하므로 무한 재귀가 되어 RecursionError가 발생한다. 이는 ZeroDivisionError가 아니므로 두 번째 except(모든 예외)에서 잡혀 result = \"Error\"가 되고, finally에서 Error가 출력된다. 나눗셈은 없으므로 ZeroDivisionError는 발생하지 않는다.",
+    "explanation_eng": "self + other inside __add__ calls __add__ again, causing infinite recursion and a RecursionError. It is not a ZeroDivisionError, so the bare except catches it and sets result = \"Error\"; finally prints Error. No division happens, so ZeroDivisionError is never raised."
+  },
+  {
+    "id": "2026_1_f_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_6.png",
+    "question": "What is the expected output of the following code?\n아래 코드의 실행 결과로 가장 알맞은 보기를 고르시오.\n\nclass Person:\n    name = \"Hi\"\n    def __init__(self, name):\n        name = name\n    def __len__(self):\n        return len(self.name)\n\np1 = Person(\"Alice\")\np2 = Person(\"Bob\")\np3 = Person(\"John\")\nprint(len(p2))",
+    "options": [
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": true
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": false
+      }
+    ],
+    "answers": "2",
+    "correctAnswerRate": null,
+    "explanation_kor": "__init__ 안의 name = name은 지역 변수에 자기 자신을 대입할 뿐, self.name을 설정하지 않는다. 따라서 self.name은 클래스 변수 name = \"Hi\"를 참조하고, len(p2)는 __len__을 호출해 len(\"Hi\") = 2를 반환한다.",
+    "explanation_eng": "name = name in __init__ only reassigns the local variable; it never sets self.name. So self.name falls back to the class attribute \"Hi\", and len(p2) calls __len__, returning len(\"Hi\") = 2."
+  },
+  {
+    "id": "2026_1_f_7",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_7.png",
+    "question": "To successfully import the pandas.py module into main.py and call the read_csv function, what code should be written in the first line of main.py (the yellow box)? Please write the correct statement.\nNote: Case-sensitive. Please ensure correct spacing in your answer.\n왼쪽의 pandas.py 모듈을 main.py에서 정상적으로 import해서 read_csv 함수를 호출하려고 합니다. 이 때 main.py 코드의 첫 줄(노란색 박스)에 들어갈 알맞은 코드를 작성하시오.\n주의: 띄어쓰기에 유의하여 소문자로 정확히 입력하세요.\n\n[pandas.py]\ndef read_csv(path):\n    return path\n\ndef read_excel(path):\n    return path\n\n[main.py]\n?\nprint(pd.read_csv('data.csv'))",
+    "options": null,
+    "answers": "import pandas as pd",
+    "correctAnswerRate": "",
+    "explanation_kor": "main.py에서 pd.read_csv(...)로 호출하므로 pandas 모듈을 pd라는 별칭으로 가져와야 한다. 따라서 첫 줄은 import pandas as pd이며, 실행하면 data.csv가 출력된다.",
+    "explanation_eng": "main.py calls pd.read_csv(...), so the pandas module must be imported under the alias pd: import pandas as pd. Running it prints data.csv."
+  },
+  {
+    "id": "2026_1_f_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_8.png",
+    "question": "To change the color of the text \"Woni\" to red as shown in the browser preview on the right, which of the following codes should be added to style.css?\nPlease select all applicable answers.\nNote: There may be one or more correct answers. To receive full credit, you must select all the correct choices.\n왼쪽 HTML 코드의 \"Woni\" 텍스트를 오른쪽 브라우저 화면처럼 빨간색으로 변경하려고 합니다.\n이때 style.css에 들어갈 알맞은 코드를 모두 고르시오.\n주의: 정답은 1개일 수도 있고 2개 이상일 수도 있습니다. 정답을 모두 정확하게 선택해야 점수가 인정됩니다.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Web Page</title>\n        <link rel=\"stylesheet\" href=\"style.css\">\n    </head>\n    <body>\n        <h1>RESCENE</h1>\n        <img src=\"rescene.jpg\" width=\"30%;\">\n        <h2>Member List</h2>\n        <div>\n            <ul>\n                <li id=\"leader\" class=\"korea geoje_city\">Woni</li>\n                <li class=\"korea suwon_city\">Liv</li>\n                <li class=\"japan yachiyo_city\">Minami</li>\n                <li class=\"korea goyang_city\">May</li>\n                <li class=\"korea gyeongju_city\">Jena</li>\n            </ul>\n        </div>\n        <p>This is the Rescenen <i id=\"youtube\">YouTube</i> channel.</p>\n        <a href=\"https://www.youtube.com/@RESCENE_official\">YouTube Link</a>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "#leader { color: red;}",
+        "isCorrect": true
+      },
+      {
+        "text": ".geoje_city { color: red;}",
+        "isCorrect": true
+      },
+      {
+        "text": "li.geoje_city { color: red;}",
+        "isCorrect": true
+      },
+      {
+        "text": "div .geoje_city { color: red;}",
+        "isCorrect": true
+      },
+      {
+        "text": "li geoje_city { color: red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "div>.geoje_city { color: red;}",
+        "isCorrect": false
+      },
+      {
+        "text": "li, .geoje_city { color: red;}",
+        "isCorrect": false
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "Woni의 li는 id=\"leader\", class=\"korea geoje_city\"이고 div > ul > li 구조 안에 있다. #leader(id), .geoje_city(클래스), li.geoje_city(li이면서 해당 클래스), div .geoje_city(div의 자손 중 해당 클래스)는 모두 Woni만 선택한다. li geoje_city는 li 안의 <geoje_city> 태그를 찾으므로 아무것도 선택하지 않는다. div>.geoje_city는 div의 직계 자식만 선택하는데 li의 부모는 ul이므로 해당 없음. li, .geoje_city는 모든 li를 선택하여 다섯 명 모두 빨간색이 되므로 오답이다.",
+    "explanation_eng": "Woni's li has id=\"leader\" and class=\"korea geoje_city\" inside div > ul > li. #leader, .geoje_city, li.geoje_city, and div .geoje_city all select only Woni. li geoje_city looks for a <geoje_city> element inside li, so it matches nothing. div>.geoje_city matches only direct children of div, but the li's parent is ul. li, .geoje_city selects every li, turning all five members red, so it is wrong."
+  },
+  {
+    "id": "2026_1_f_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_9.png",
+    "question": "Which of the following JavaScript expressions best fit into the blank (yellow box) to change the text color of the members except \"Woni\",\nas shown in the browser preview on the right?\nPlease select all applicable answers.\nNote: There may be one or more correct answers. To receive full credit, you must select all the correct choices.\n오른쪽 브라우저 화면처럼 \"Woni\"를 제외한 나머지 멤버들의 이름만 빨간색으로 변경하기 위해서\n왼쪽 HTML 코드의 스크립트 빈칸(노란색 박스)에 들어갈 코드로 알맞은 것을 모두 고르시오.\n주의: 정답은 1개일 수도 있고 2개 이상일 수도 있습니다. 정답을 모두 정확하게 선택해야 점수가 인정됩니다.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Web Page</title>\n    </head>\n    <body>\n        <h1>RESCENE</h1>\n        <img src=\"rescene.jpg\" width=\"30%;\">\n        <h2>Member List</h2>\n        <div>\n            <ul>\n                <li id=\"leader\" class=\"korea geoje_city\">Woni</li>\n                <li class=\"korea suwon_city\">Liv</li>\n                <li class=\"japan yachiyo_city\">Minami</li>\n                <li class=\"korea goyang_city\">May</li>\n                <li class=\"korea gyeongju_city\">Jena</li>\n            </ul>\n        </div>\n        <script>\n            let elements = ?\n            for (let i = 1; i < elements.length; i++) {\n                elements[i].style.color = \"red\";\n            }\n        </script>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "document.querySelectorAll(\"li\");",
+        "isCorrect": true
+      },
+      {
+        "text": "document.querySelectorAll(\".korea, .japan\");",
+        "isCorrect": true
+      },
+      {
+        "text": "document.getElementsByTagName(\"li\");",
+        "isCorrect": true
+      },
+      {
+        "text": "document.querySelectorAll(\"ul.li\");",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelectorAll(\"#leader, .korea\");",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementsByTagName(\"body li\");",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelector(\"div li\");",
+        "isCorrect": false
+      }
+    ],
+    "answers": null,
+    "correctAnswerRate": null,
+    "explanation_kor": "반복문이 i = 1부터 시작하므로, 선택 결과의 0번째가 Woni이고 1번째 이후가 나머지 네 명이어야 한다. querySelectorAll(\"li\"), querySelectorAll(\".korea, .japan\")(문서 순서로 다섯 명 모두), getElementsByTagName(\"li\")는 모두 [Woni, Liv, Minami, May, Jena]를 반환하므로 정답이다. \"ul.li\"는 class가 li인 ul을 찾으므로 결과가 없다. \"#leader, .korea\"는 Minami(japan)가 빠져 Minami가 빨간색이 되지 않는다. getElementsByTagName은 태그 이름만 받으므로 \"body li\"는 결과가 없다. querySelector는 요소 하나만 반환해 length가 없으므로 반복문이 실행되지 않는다.",
+    "explanation_eng": "The loop starts at i = 1, so index 0 must be Woni and indexes 1+ the other four members. querySelectorAll(\"li\"), querySelectorAll(\".korea, .japan\") (all five, in document order), and getElementsByTagName(\"li\") all return [Woni, Liv, Minami, May, Jena], so they are correct. \"ul.li\" looks for a ul with class li (no match). \"#leader, .korea\" omits Minami (japan), so Minami would not turn red. getElementsByTagName takes only a tag name, so \"body li\" matches nothing. querySelector returns a single element without length, so the loop never runs."
+  },
+  {
+    "id": "2026_1_f_10",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_1_f_10.png",
+    "question": "After executing the provided HTML code, a user selects may and jena and clicks the Submit button.\nWhat string will appear in the browser's address bar immediately following result.html (in the yellow box)?\nPlease write the correct value.\nUse lowercase letters and required symbols (?, =, &) only. Do not include any spaces in your answer.\n아래 HTML 코드를 실행하여 브라우저에 나타난 화면에서, may와 jena 항목을 체크하고 Submit 버튼을 클릭하였습니다.\n이때 이동한 페이지의 주소창에서 result.html 바로 뒤(노란색 박스)에 이어질 내용을 작성하세요.\n주의: 소문자만 쓰시고, 기호(?, =, &)를 정확히 확인하여 공백 없이 입력하세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Web Page</title>\n    </head>\n    <body>\n        <h1>RESCENE</h1>\n        <img src=\"rescene.jpg\" width=\"30%;\">\n        <h2>Member List</h2>\n        <form action=\"result.html\" method=\"get\">\n            <input type=\"checkbox\" name=\"member\" value=\"woni\">woni<br>\n            <input type=\"checkbox\" name=\"member\" value=\"liv\">liv<br>\n            <input type=\"checkbox\" name=\"member\" value=\"minami\">minami<br>\n            <input type=\"checkbox\" name=\"member\" value=\"may\">may<br>\n            <input type=\"checkbox\" name=\"member\" value=\"jena\">jena<br>\n            <button type=\"submit\">Submit</button>\n        </form>\n        <script></script>\n    </body>\n</html>",
+    "options": null,
+    "answers": "?member=may&member=jena",
+    "correctAnswerRate": "",
+    "explanation_kor": "method=\"get\"인 form은 입력값을 URL의 쿼리 문자열로 전송한다. ? 뒤에 name=value 쌍이 붙고, 여러 값은 &로 연결된다. 체크된 두 체크박스의 name은 모두 member이므로 result.html?member=may&member=jena가 된다.",
+    "explanation_eng": "A form with method=\"get\" sends its values as a URL query string: ? followed by name=value pairs joined with &. Both checked boxes have name=\"member\", so the URL becomes result.html?member=may&member=jena."
+  }
+]

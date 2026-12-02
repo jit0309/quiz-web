@@ -6,10 +6,10 @@
     "tags": [
       "if"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\na = {'1', '2'}\nb = {'2', '1', '3'}\n\nresult = a in b\nprint(result)",
+    "question": "Please choose the most appropriate output for the following code:\n\na = {'1', '2'}\nb = {'2', '1', '3'}\n\nresult = a in b\nprint(result)",
     "options": [
       {
-        "text": "{'2', '1', '3'}",
+        "text": "True",
         "isCorrect": false
       },
       {
@@ -17,7 +17,7 @@
         "isCorrect": false
       },
       {
-        "text": "True",
+        "text": "{'1', '2'}",
         "isCorrect": false
       },
       {
@@ -25,18 +25,18 @@
         "isCorrect": true
       },
       {
-        "text": "('1', '2')",
+        "text": "{3}",
         "isCorrect": false
       },
       {
-        "text": "(3)",
+        "text": "{'2', '1', '3'}",
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "False",
+    "correctAnswerRate": null,
     "explanation_kor": "변수 a는 {'1', '2'}라는 집합이고, b는 {'2', '1', '3'}이라는 집합이다. a in b는 '집합 a가 b의 원소로 존재하는가?'를 검사하는 표현식이다. 집합 b에는 문자열 '1', '2', '3'만 들어 있으며 {'1', '2'}라는 집합은 존재하지 않는다. 따라서 결과는 False이다.",
-    "explanation_eng": "The variable a is the tuple ('1', '2'), and b is a set {'2', '1', '3'}. The expression a in b checks whether the entire tuple a exists as an element of the set b. Since b only contains the strings '1', '2', and '3', and does not contain the tuple ('1', '2'), the result is False."
+    "explanation_eng": "a is the set {'1', '2'} and b is the set {'2', '1', '3'}. a in b checks whether the set a itself is an element of b (not whether it is a subset). b only contains the strings '1', '2', '3', so the result is False. (A set used as the left operand of in on a set is looked up as a frozenset, so no TypeError occurs.)"
   },
   {
     "id": "2025_1_f_2",
@@ -45,27 +45,11 @@
     "tags": [
       "function"
     ],
-    "question": "Please choose the most inappropriate code to call the following add function\n\ndef add(a, *, b):\n    return a+b",
+    "question": "Please choose the most appropriate code to call the for the following add function:\n아래 함수를 호출할 수 있는 코드를 보기에서 고르세요.\n\ndef add(a, *, b):\n    return a+b",
     "options": [
       {
-        "text": "add(1)",
-        "isCorrect": false
-      },
-      {
-        "text": "add(b=2, a=1)",
-        "isCorrect": false
-      },
-      {
-        "text": "add(1, 2)",
-        "isCorrect": true
-      },
-      {
-        "text": "add(a=1, b=2)",
-        "isCorrect": false
-      },
-      {
         "text": "add(1, b=2)",
-        "isCorrect": false
+        "isCorrect": true
       },
       {
         "text": "add(b=2)",
@@ -74,12 +58,20 @@
       {
         "text": "add(a=1)",
         "isCorrect": false
+      },
+      {
+        "text": "add(1)",
+        "isCorrect": false
+      },
+      {
+        "text": "add(1, 2)",
+        "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
-    "explanation_kor": "함수 정의 def add(a, *, b):에서 a는 위치 또는 키워드 인수로 받을 수 있지만, * 뒤의 인수 b는 반드시 b=값 형태로만 전달해야 하는 키워드 전용 인수이다. add(1), add(a=1), add(b=2)는 인수가 부족해 실행 시점에 TypeError가 나지만, b를 키워드 인수로 사용한다는 규칙 자체는 지키고 있다. 반면 add(1, 2)는 두 번째 인수 2를 b에 위치 인수로 전달하려 하기 때문에 키워드 전용 인수 규칙을 직접 위반한 호출 방식이다. 따라서 보기 중 가장 부적절한(inappropriate) 호출은 add(1, 2)이다.",
-    "explanation_eng": "In the function definition def add(a, *, b): parameter a can be passed positionally or by keyword, but parameter b comes after *, so it is keyword-only and must be passed as b=value. Calls like add(1), add(a=1), and add(b=2) will raise a TypeError at runtime because a or b is missing, but they still respect the keyword-only rule for b. In contrast, add(1, 2) passes the second argument 2 to b as a positional argument, which directly violates the keyword-only requirement. Therefore, among the options, add(1, 2) is the most inappropriate call."
+    "answers": "add(1, b=2)",
+    "correctAnswerRate": null,
+    "explanation_kor": "def add(a, *, b)에서 a는 위치·키워드 인수 모두 가능하지만, * 뒤의 b는 반드시 b=값 형태로 전달해야 하는 키워드 전용 인수다. add(1, b=2)만 a와 b를 올바르게 전달하여 3을 반환한다. add(b=2)는 a가, add(a=1)과 add(1)은 b가 빠져 TypeError가 발생하고, add(1, 2)는 b를 위치 인수로 전달하려 해서 TypeError가 발생한다.",
+    "explanation_eng": "In def add(a, *, b), a can be passed positionally or by keyword, but b (after *) is keyword-only and must be passed as b=value. Only add(1, b=2) supplies both correctly and returns 3. add(b=2) is missing a, add(a=1) and add(1) are missing b, and add(1, 2) passes b positionally — all of these raise TypeError."
   },
   {
     "id": "2025_1_f_3",
@@ -89,22 +81,19 @@
       "class",
       "function"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n    def __add__(self, other):\n        try:\n            result = self.value + other.value\n            return result\n        except:\n            return self.value\n\nnum1 = Num(10)\nnum2 = Num(20)\nnum3 = num1 +num2\nnum4 = Num(40)\n\nprint(num4 + num3)",
+    "image": "data/img/2025_1_f_3.png",
+    "question": "Please choose the most appropriate output for the following code:\n\nclass Num:\n    def __init__(self, value):\n        self.value = value\n    def __add__(self, other):\n        try:\n            result = self.value + other.value\n            return result\n        except:\n            return self.value\n\nnum1 = Num(10)\nnum2 = Num(20)\nnum3 = num1 + num2\nnum4 = Num(40)\n\nprint(num4 + num3)",
     "options": [
       {
-        "text": "20",
-        "isCorrect": false
-      },
-      {
-        "text": "Error",
-        "isCorrect": false
-      },
-      {
-        "text": "30",
-        "isCorrect": false
-      },
-      {
         "text": "60",
+        "isCorrect": false
+      },
+      {
+        "text": "40",
+        "isCorrect": true
+      },
+      {
+        "text": "20",
         "isCorrect": false
       },
       {
@@ -116,12 +105,16 @@
         "isCorrect": false
       },
       {
-        "text": "40",
-        "isCorrect": true
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "30",
+        "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "40",
+    "correctAnswerRate": null,
     "explanation_kor": "num1 = Num(10), num2 = Num(20)이고 num1 + num2를 계산하면 __add__에서 self.value(10)와 other.value(20)를 더해 30을 반환한다. 이때 num3는 Num 객체가 아니라 정수 30이다. 이후 num4 = Num(40)이고, num4 + num3를 계산할 때 __add__의 other는 정수 30이므로 other.value 접근에서 예외가 발생한다. 예외가 발생하면 except 블록이 실행되어 self.value, 즉 40을 반환하므로 최종 출력은 40이다.",
     "explanation_eng": "num1 = Num(10) and num2 = Num(20). When computing num1 + num2, __add__ uses self.value (10) and other.value (20) to return 30, so num3 becomes the integer 30, not a Num instance. Then num4 = Num(40), and for num4 + num3, __add__ is called with other being the integer 30. Accessing other.value raises an exception, so the except block runs and returns self.value, which is 40. Therefore, the final output is 40."
   },
@@ -132,22 +125,11 @@
     "tags": [
       "class"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass Singer:\n    count = 0\n    def __init__(self, name):\n        self.name = name\n        Singer.count += 1\n\nrose = Singer(\"Rose\")\n\nrose.count = 0\n\nlisa = Singer(\"Lisa\")\n\nprint(Singer.count, rose.count, lisa.count)",
+    "image": "data/img/2025_1_f_4.png",
+    "question": "Please choose the most appropriate output for the following code:\n\nclass Singer:\n    count = 0\n    def __init__(self, name):\n        self.name = name\n        Singer.count += 1\n\nrose = Singer(\"Rose\")\n\nrose.count = 0\n\nlisa = Singer(\"Lisa\")\n\nprint(Singer.count, rose.count, lisa.count)",
     "options": [
       {
         "text": "2 0 0",
-        "isCorrect": false
-      },
-      {
-        "text": "2 0 2",
-        "isCorrect": true
-      },
-      {
-        "text": "2 2 0",
-        "isCorrect": false
-      },
-      {
-        "text": "0 0 0",
         "isCorrect": false
       },
       {
@@ -155,16 +137,28 @@
         "isCorrect": false
       },
       {
+        "text": "0 2 2",
+        "isCorrect": false
+      },
+      {
+        "text": "2 0 2",
+        "isCorrect": true
+      },
+      {
         "text": "2 2 2",
         "isCorrect": false
       },
       {
-        "text": "0 2 2",
+        "text": "0 0 0",
+        "isCorrect": false
+      },
+      {
+        "text": "2 2 0",
         "isCorrect": false
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
+    "answers": "2 0 2",
+    "correctAnswerRate": null,
     "explanation_kor": "Singer.count는 클래스 변수로 처음 0에서 시작한다. rose = Singer('Rose')를 실행하면 생성자에서 Singer.count가 1이 된다. 이어서 rose.count = 0을 하면 rose 인스턴스에 count라는 인스턴스 변수가 새로 생겨 값 0을 가진다. Singer.count는 여전히 1이다. 그 다음 lisa = Singer('Lisa')를 호출하면 다시 생성자에서 Singer.count가 1 증가해 2가 된다. 이제 Singer.count는 2, rose.count는 인스턴스 변수로 0, lisa.count는 별도의 인스턴스 변수가 없어 클래스 변수 Singer.count를 참조하므로 2이다. 따라서 출력은 '2 0 2'이다.",
     "explanation_eng": "Singer.count is a class variable starting at 0. When rose = Singer('Rose') is created, the constructor increments Singer.count to 1. Then rose.count = 0 creates an instance attribute count on rose with value 0, while the class variable Singer.count remains 1. Next, lisa = Singer('Lisa') increments Singer.count again to 2. Thus, Singer.count is 2, rose.count is the instance attribute 0, and lisa.count has no instance attribute and therefore refers to the class variable Singer.count, which is 2. Hence, the output is '2 0 2'."
   },
@@ -176,16 +170,9 @@
       "class",
       "function"
     ],
-    "question": "Please choose the most appropriate output for the following code\n\nclass A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\"\n    \nclass C(B):\n    def hello(a):\n        return super().hello()\n\nc = C()\nprint(c.hello())",
+    "image": "data/img/2025_1_f_5.png",
+    "question": "Please choose the most appropriate output for the following code:\n\nclass A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\"\n\nclass C(B):\n    def hello(a):\n        return super().hello()\n\nc = C()\nprint(c.hello())",
     "options": [
-      {
-        "text": "super",
-        "isCorrect": false
-      },
-      {
-        "text": "AB",
-        "isCorrect": false
-      },
       {
         "text": "Error",
         "isCorrect": false
@@ -195,30 +182,35 @@
         "isCorrect": false
       },
       {
-        "text": "B",
-        "isCorrect": true
+        "text": "super",
+        "isCorrect": false
+      },
+      {
+        "text": "AB",
+        "isCorrect": false
       },
       {
         "text": "C",
         "isCorrect": false
+      },
+      {
+        "text": "B",
+        "isCorrect": true
       }
     ],
-    "answers": null,
-    "correctAnswerRate": 0,
-    "explanation_kor": "클래스 A의 hello는 \"A\"를, 클래스 B(A)의 hello는 \"B\"를 반환한다. 클래스 C(B)에서 hello 메서드는 첫 번째 인자 이름이 a이지만, 실제로는 self와 같은 위치 인자로 인스턴스가 전달된다. C.hello 안의 super()는 MRO 상에서 C 다음 클래스인 B를 가리키므로 super().hello()는 B.hello를 호출한다. 따라서 c = C() 이후 c.hello()는 B.hello(c)를 호출하여 \"B\"를 반환한다.",
-    "explanation_eng": "Class A's hello returns \"A\", and class B(A)'s hello returns \"B\". In class C(B), the hello method's first parameter is named a, but it still receives the instance (like self). Inside C.hello, super() refers to the next class in the MRO after C, which is B, so super().hello() calls B.hello. Therefore, after c = C(), calling c.hello() invokes B.hello(c), and the result printed is \"B\"."
+    "answers": "B",
+    "correctAnswerRate": null,
+    "explanation_kor": "클래스 A의 hello는 \"A\"를, B(A)의 hello는 \"B\"를 반환한다. C(B)의 hello는 첫 번째 매개변수 이름이 a이지만 self처럼 인스턴스를 받는다. super()는 프록시 객체를 반환하며, super().hello()는 메서드 탐색 순서(MRO: C → B → A → object)에서 C 다음부터 hello를 찾으므로 B.hello가 호출된다. 따라서 c.hello()는 \"B\"를 반환한다.",
+    "explanation_eng": "A.hello returns \"A\" and B(A).hello returns \"B\". In C(B), hello's first parameter is named a, but it still receives the instance like self. super() returns a proxy; super().hello() searches the MRO (C → B → A → object) starting after C, so it finds and calls B.hello. Therefore c.hello() returns \"B\"."
   },
   {
     "id": "2025_1_f_6",
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "question": "Please choose the most appropriate code for the yellow box to use my module in the main.py\n\n# my.py\ndef add(a, b):\n    return a + b\n\ndef sub(a, b):\n    return a - b\n\n# main.py\nimport my\n\nresult1 = my.add(1,2)\nprint(result1) #3\n\nresult2 = my.sub(3,2)\nprint(result2) #1",
+    "image": "data/img/2025_1_f_6.png",
+    "question": "Please choose the most appropriate code for the yellow box to use my module in the main.py:\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\n[main.py]\n?\n\nresult1 = my.add(1, 2)\nprint(result1) # 3\n\nresult2 = my.sub(3, 2)\nprint(result2) # 1",
     "options": [
-      {
-        "text": "import my",
-        "isCorrect": true
-      },
       {
         "text": "import my.add, my.sub",
         "isCorrect": false
@@ -228,21 +220,147 @@
         "isCorrect": false
       },
       {
-        "text": "from import add, sub from my",
-        "isCorrect": false
+        "text": "import my",
+        "isCorrect": true
       },
       {
-        "text": "from my import *",
+        "text": "import add, sub from my",
         "isCorrect": false
       },
       {
         "text": "from my import add, sub",
         "isCorrect": false
+      },
+      {
+        "text": "from my import *",
+        "isCorrect": false
+      }
+    ],
+    "answers": "import my",
+    "correctAnswerRate": null,
+    "explanation_kor": "main.py에서 my.add(1, 2), my.sub(3, 2)처럼 모듈 이름 my를 접두어로 사용하고 있으므로, my라는 모듈 객체 자체를 가져와야 한다. 이를 위해서는 `import my`라고 작성해야 하며, 이렇게 하면 my.add, my.sub 형태로 함수에 접근할 수 있다. `from my import add, sub`를 사용하면 add, sub만 직접 이름으로 가져오게 되어 my.add 형태로는 사용할 수 없다.",
+    "explanation_eng": "In main.py, the functions are called as my.add(1, 2) and my.sub(3, 2), which means the module object my must be imported. The statement `import my` imports the module so that its functions can be accessed via my.add and my.sub. Using `from my import add, sub` would import the functions directly into the namespace, so my.add would not be valid. Therefore, the correct code for the yellow box is `import my`."
+  },
+  {
+    "id": "2025_1_f_7",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_1_f_7.png",
+    "question": "When you open the HTML using a web browser, the color of the text \"Lisa\" appears blue as shown on the right.\nPlease choose TWO of the following CSS selectors to fill in the yellow box in the HTML (line 6).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Lisa 글자가 파란색으로 보입니다. (Must find the exact answers to get points)\n보기 중, HTML 코드 6번째 줄의 노란색 박스에 적절한 CSS selector를 2개 고르세요. (모두 맞춰야 정답)\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n        <style>\n            ? {\n                color: blue;\n            }\n        </style>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>A South Korean girl group</p>\n        <div id=\"members\">\n            <h2>Members</h2>\n            <ul>\n                <li class=\"korean\">Jisoo</li>\n                <li class=\"korean\">Jennie</li>\n                <li class=\"korean\">Rosé</li>\n                <li class=\"thai\">Lisa</li>\n            </ul>\n        </div>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": ".korean",
+        "isCorrect": false
+      },
+      {
+        "text": "#members thai",
+        "isCorrect": false
+      },
+      {
+        "text": "li>thai",
+        "isCorrect": false
+      },
+      {
+        "text": "li#thai",
+        "isCorrect": false
+      },
+      {
+        "text": "li.thai",
+        "isCorrect": true
+      },
+      {
+        "text": ".thai",
+        "isCorrect": true
       }
     ],
     "answers": null,
-    "correctAnswerRate": 0,
-    "explanation_kor": "main.py에서 my.add(1, 2), my.sub(3, 2)처럼 모듈 이름 my를 접두어로 사용하고 있으므로, my라는 모듈 객체 자체를 가져와야 한다. 이를 위해서는 `import my`라고 작성해야 하며, 이렇게 하면 my.add, my.sub 형태로 함수에 접근할 수 있다. `from my import add, sub`를 사용하면 add, sub만 직접 이름으로 가져오게 되어 my.add 형태로는 사용할 수 없다.",
-    "explanation_eng": "In main.py, the functions are called as my.add(1, 2) and my.sub(3, 2), which means the module object my must be imported. The statement `import my` imports the module so that its functions can be accessed via my.add and my.sub. Using `from my import add, sub` would import the functions directly into the namespace, so my.add would not be valid. Therefore, the correct code for the yellow box is `import my`."
+    "correctAnswerRate": null,
+    "explanation_kor": "Lisa의 li만 class=\"thai\"를 가지므로, 클래스 선택자 .thai와 'li 요소이면서 thai 클래스'인 li.thai가 Lisa만 선택한다. .korean은 나머지 세 멤버를 선택한다. #members thai와 li>thai는 <thai>라는 태그를 찾고, li#thai는 id가 thai인 li를 찾으므로 아무것도 선택하지 않는다.",
+    "explanation_eng": "Only Lisa's li has class=\"thai\", so the class selector .thai and li.thai (an li with class thai) select just Lisa. .korean selects the other three members. #members thai and li>thai look for a <thai> element, and li#thai looks for an li with id thai, so they match nothing."
+  },
+  {
+    "id": "2025_1_f_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_1_f_8.png",
+    "question": "When you open the HTML using a web browser, the color of the text \"Jisoo\" appears blue as shown on the right.\nPlease choose the most appropriate code to fill in the yellow box in the HTML (line 23).\n아래 HTML 파일을 웹브라우저로 열면 오른쪽과 같이 Jisoo 글자가 파란색으로 보입니다.\n보기 중, HTML 코드 23번째 줄의 노란색 박스에 가장 적절한 코드를 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>A South Korean girl group</p>\n        <div id=\"members\">\n            <h2>Members</h2>\n            <ul>\n                <li class=\"korean\">Jisoo</li>\n                <li class=\"korean\">Jennie</li>\n                <li class=\"korean\">Rosé</li>\n                <li class=\"thai\">Lisa</li>\n            </ul>\n        </div>\n        <div>\n            <h2>Popular Song</h2>\n            <p>APT. (with Bruno Mars)</p>\n        </div>\n        <script>\n            let e = ?\n            e.style.color='blue';\n        </script>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "document.querySelectorAll('li')[1];",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementsById('korean')[0];",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementById('members')[0];",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelectorAll('korean')[0];",
+        "isCorrect": false
+      },
+      {
+        "text": "document.querySelector('.korean');",
+        "isCorrect": true
+      },
+      {
+        "text": "document.getElementsById('korean');",
+        "isCorrect": false
+      },
+      {
+        "text": "document.getElementsByTagName('korean')[0];",
+        "isCorrect": false
+      }
+    ],
+    "answers": "document.querySelector('.korean');",
+    "correctAnswerRate": null,
+    "explanation_kor": "querySelector('.korean')는 class가 korean인 첫 번째 요소, 즉 Jisoo를 반환한다. querySelectorAll('li')[1]은 두 번째 li인 Jennie를 선택한다. getElementsById는 존재하지 않는 메서드라 에러가 난다. getElementById('members')는 요소 하나를 반환하므로 [0]을 붙이면 undefined가 된다. querySelectorAll('korean')과 getElementsByTagName('korean')은 <korean> 태그를 찾으므로 결과가 비어 [0]이 undefined가 된다.",
+    "explanation_eng": "querySelector('.korean') returns the first element with class korean — Jisoo. querySelectorAll('li')[1] selects the second li, Jennie. getElementsById does not exist, so it throws. getElementById('members') returns a single element, so [0] is undefined. querySelectorAll('korean') and getElementsByTagName('korean') look for a <korean> tag, so the result is empty and [0] is undefined."
+  },
+  {
+    "id": "2025_1_f_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2025_1_f_9.png",
+    "question": "When you open the HTML page in a web browser, you can choose one of the members using the radio buttons (as shown on the right).\nIf you select 'Jennie' and then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.\n웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 라디오 버튼으로 멤버 중 하나를 선택할 수 있습니다.\n'Jennie'를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 전송됩니다.\n이 때, URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\n\n<!DOCTYPE html>\n<html>\n    <head>\n        <title>Quiz</title>\n    </head>\n    <body>\n        <h1>Blackpink</h1>\n        <p>Who is your favorite member</p>\n        <form method=\"get\", action=\"result.html\">\n            <input type=\"radio\", name=\"member\", value=\"ji\">\n            <label>Jisoo</label><br>\n            <input type=\"radio\", name=\"member\", value=\"je\">\n            <label>Jennie</label><br>\n            <input type=\"radio\", name=\"member\", value=\"ro\">\n            <label>Rosé</label><br>\n            <input type=\"radio\", name=\"member\", value=\"li\">\n            <label>Lisa</label><br><br>\n            <input type=\"submit\", value=\"Submit\">\n        </form>\n    </body>\n</html>",
+    "options": [
+      {
+        "text": "?member=Jennie",
+        "isCorrect": false
+      },
+      {
+        "text": "?name=member&value=Jennie",
+        "isCorrect": false
+      },
+      {
+        "text": "?type=radio&value=je",
+        "isCorrect": false
+      },
+      {
+        "text": "?member:je",
+        "isCorrect": false
+      },
+      {
+        "text": "?member=je",
+        "isCorrect": true
+      },
+      {
+        "text": "?name=member&value=je",
+        "isCorrect": false
+      },
+      {
+        "text": "?name:member&value:je",
+        "isCorrect": false
+      }
+    ],
+    "answers": "?member=je",
+    "correctAnswerRate": null,
+    "explanation_kor": "GET 방식 form은 선택된 입력값을 ?name=value 형태의 쿼리 문자열로 전송한다. 전송되는 값은 label 텍스트(Jennie)가 아니라 value 속성(je)이며, 이름은 name 속성(member)이다. submit 버튼에는 name이 없으므로 포함되지 않는다. 따라서 ?member=je가 된다.",
+    "explanation_eng": "A GET form sends the selected input as a query string ?name=value. The value sent is the value attribute (je), not the label text (Jennie), and the key is the name attribute (member). The submit button has no name, so it is not included. Result: ?member=je."
   }
 ]

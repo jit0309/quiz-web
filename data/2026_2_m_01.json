@@ -1,0 +1,356 @@
+[
+  {
+    "id": "2026_2_m_01_1",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 주어진 변수 s에 대해, 다음 보기 중 혼자만 값이 다른 보기를 하나 고르시오.\nGiven the variable s below, select the option that has a different value from the rest\n\ns = 'name'\n\ns1 = f'{s[-3]}' + s[1:]\ns2 = s[0].lower() + s[1:]\ns3 = s[0].lower() + f'{s[1:]}'\ns4 = '{name}'[1:-1]\ns5 = f'{s[0]}' + s[1:len(s):1]\ns6 = 'n' + s[1:4:1]\ns7 = 'n' + s[1:]",
+    "options": [
+      {
+        "text": "s2",
+        "isCorrect": false
+      },
+      {
+        "text": "s1",
+        "isCorrect": true
+      },
+      {
+        "text": "s6",
+        "isCorrect": false
+      },
+      {
+        "text": "s7",
+        "isCorrect": false
+      },
+      {
+        "text": "s3",
+        "isCorrect": false
+      },
+      {
+        "text": "s4",
+        "isCorrect": false
+      },
+      {
+        "text": "s5",
+        "isCorrect": false
+      }
+    ],
+    "answers": "s1",
+    "correctAnswerRate": null,
+    "explanation_kor": "s1은 s[-3]이 'a'이므로 'a' + 'ame' = 'aame'이다. 나머지는 모두 'name'이다. s2, s3: 'n' + 'ame'. s4: 문자열 '{name}'(f-string 아님)에서 양 끝 중괄호를 잘라 'name'. s5: 'n' + s[1:4] = 'name'. s6: 'n' + s[1:4] = 'name'. s7: 'n' + 'ame' = 'name'. 따라서 값이 다른 것은 s1이다.",
+    "explanation_eng": "s[-3] is 'a', so s1 = 'a' + 'ame' = 'aame'. All others equal 'name': s2/s3 are 'n' + 'ame'; s4 slices the plain string '{name}' (not an f-string) to remove the braces, giving 'name'; s5 and s6 are 'n' + s[1:4]; s7 is 'n' + 'ame'. So s1 is the odd one out."
+  },
+  {
+    "id": "2026_2_m_01_2",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\na = [[1], (2,), '3']\nb = a.copy()\n\na[0].append(2)\na[-1] = 3\n\nprint(b)",
+    "options": [
+      {
+        "text": "[[1, 2], (2,), 3]",
+        "isCorrect": false
+      },
+      {
+        "text": "[2, (2,), '3']",
+        "isCorrect": false
+      },
+      {
+        "text": "[[1], (2,), 3]",
+        "isCorrect": false
+      },
+      {
+        "text": "[[1], (2,), '3']",
+        "isCorrect": false
+      },
+      {
+        "text": "[[1, 2], (2,), '3']",
+        "isCorrect": true
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      }
+    ],
+    "answers": "[[1, 2], (2,), '3']",
+    "correctAnswerRate": null,
+    "explanation_kor": "copy()는 얕은 복사이므로 a와 b는 내부 리스트 [1]을 공유한다. a[0].append(2)는 공유된 리스트 자체를 변경하므로 b[0]도 [1, 2]가 된다. a[-1] = 3은 a의 마지막 칸만 새 값으로 바꾸므로 b[-1]은 '3' 그대로다. 결과: [[1, 2], (2,), '3'].",
+    "explanation_eng": "copy() is shallow, so a and b share the inner list [1]. a[0].append(2) mutates that shared list, so b[0] becomes [1, 2]. a[-1] = 3 only rebinds a's last slot, so b[-1] stays '3'. Output: [[1, 2], (2,), '3']."
+  },
+  {
+    "id": "2026_2_m_01_3",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 코드의 실행 결과를 정확하게 적으시오.\nWrite the exact execution result of the following code.\n\nresult = [False] and ('False')\nprint(len(result))",
+    "options": null,
+    "answers": "5",
+    "correctAnswerRate": "",
+    "explanation_kor": "and는 왼쪽 값이 참이면 오른쪽 값을 반환한다. [False]는 원소가 하나 있는 비어 있지 않은 리스트이므로 참이다. 따라서 result는 ('False'), 즉 문자열 'False'이다(괄호만 있고 쉼표가 없으므로 튜플이 아님). len('False') = 5.",
+    "explanation_eng": "and returns the right operand when the left one is truthy. [False] is a non-empty list, so it is truthy, and result becomes ('False'), which is just the string 'False' (no comma, so not a tuple). len('False') = 5."
+  },
+  {
+    "id": "2026_2_m_01_4",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ntotal = 0\nfor a, b, c in [1, 2, 3]:\n    total = (a + b) / c\n\nprint(total)",
+    "options": [
+      {
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "3.0",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": true
+      },
+      {
+        "text": "1.0",
+        "isCorrect": false
+      }
+    ],
+    "answers": "Error",
+    "correctAnswerRate": null,
+    "explanation_kor": "for a, b, c in [1, 2, 3]는 리스트의 각 원소(1, 2, 3)를 a, b, c 세 변수로 언패킹하려 한다. 첫 원소 1은 정수라 언패킹할 수 없으므로 TypeError(cannot unpack non-iterable int object)가 발생한다.",
+    "explanation_eng": "The loop tries to unpack each element (1, 2, 3) into three variables a, b, c. The first element 1 is an int and cannot be unpacked, so a TypeError (cannot unpack non-iterable int object) is raised."
+  },
+  {
+    "id": "2026_2_m_01_5",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ntotal = 0\nL = [1, 3, 5]\n\nwhile total<=5:\n    total += L[-2]\n\nprint(total)",
+    "options": [
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": true
+      },
+      {
+        "text": "15",
+        "isCorrect": false
+      }
+    ],
+    "answers": "6",
+    "correctAnswerRate": null,
+    "explanation_kor": "L[-2]는 뒤에서 두 번째 원소인 3이다. total은 0 → 3 → 6으로 증가하고, 6은 5보다 크므로 반복이 종료된다. 출력: 6.",
+    "explanation_eng": "L[-2] is the second-to-last element, 3. total goes 0 → 3 → 6; since 6 > 5, the loop stops. Output: 6."
+  },
+  {
+    "id": "2026_2_m_01_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ncount = 0\nfor i in (1, 2):\n    if i>0:\n        continue\n        for m in range(3):\n            count += 1\n    else:\n        break\n\nprint(count)",
+    "options": [
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "0",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "answers": "0",
+    "correctAnswerRate": null,
+    "explanation_kor": "i = 1, 2 모두 i > 0이 참이므로 곧바로 continue가 실행되어, 그 아래의 for m 반복문은 한 번도 실행되지 않는다. else(if문의 else)도 실행되지 않는다. 따라서 count는 0이다.",
+    "explanation_eng": "For both i = 1 and i = 2, i > 0 is true, so continue runs immediately and the inner for loop below it never executes. The else (belonging to the if) is never reached either. count stays 0."
+  },
+  {
+    "id": "2026_2_m_01_7",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ndef func(a, b, c):\n    return a, b, c\n    b += 1\n\nresult = func(1, 2, 3)\nprint(result[1:])",
+    "options": [
+      {
+        "text": "(3,)",
+        "isCorrect": false
+      },
+      {
+        "text": "3, 3",
+        "isCorrect": false
+      },
+      {
+        "text": "(3, 3)",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "(2, 3)",
+        "isCorrect": true
+      },
+      {
+        "text": "2, 3",
+        "isCorrect": false
+      }
+    ],
+    "answers": "(2, 3)",
+    "correctAnswerRate": null,
+    "explanation_kor": "return 문을 만나면 함수가 즉시 종료되므로 b += 1은 실행되지 않는다. func는 튜플 (1, 2, 3)을 반환하고, result[1:]은 튜플 (2, 3)이다.",
+    "explanation_eng": "The function exits at return, so b += 1 never runs. func returns the tuple (1, 2, 3), and result[1:] is the tuple (2, 3)."
+  },
+  {
+    "id": "2026_2_m_01_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ndef func(*arg):\n    for n in arg:\n        if n==1:\n            return 1\n        elif n==2:\n            return 2\n        elif n==3:\n            return 3\n        else:\n            return 4\n    return 5\n\nval = (1, 2)\nprint(func(val))",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": false
+      }
+    ],
+    "answers": "4",
+    "correctAnswerRate": null,
+    "explanation_kor": "func(val)는 튜플 (1, 2) 하나를 인자로 넘기므로 arg = ((1, 2),)이다. 반복의 첫 n은 (1, 2)이고 1, 2, 3 어느 것과도 같지 않으므로 else로 가서 4를 반환한다. (func(*val)이었다면 1이 반환되었을 것이다.)",
+    "explanation_eng": "func(val) passes the tuple (1, 2) as a single argument, so arg = ((1, 2),). The first n is (1, 2), which equals none of 1, 2, 3, so the else branch returns 4. (func(*val) would have returned 1.)"
+  },
+  {
+    "id": "2026_2_m_01_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "다음 보기 중 아래 코드의 실행 결과로 가장 적절한 것을 고르시오.\nSelect the option that best represents the output of the code below.\n\ndef func(a):\n    b = 3\n    return a+c\n\na, b, c = 1, 2, 3\nprint(a, b, c, func(10))",
+    "options": [
+      {
+        "text": "1, 3, 3, 13",
+        "isCorrect": false
+      },
+      {
+        "text": "1, 2, 3, 13",
+        "isCorrect": false
+      },
+      {
+        "text": "1 3 3 13",
+        "isCorrect": false
+      },
+      {
+        "text": "1 2 3 13",
+        "isCorrect": true
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "1 2 3 10",
+        "isCorrect": false
+      }
+    ],
+    "answers": "1 2 3 13",
+    "correctAnswerRate": null,
+    "explanation_kor": "함수 안의 b = 3은 지역 변수이므로 전역 b(2)는 바뀌지 않는다. c는 함수 안에서 대입되지 않았으므로 전역 c(3)를 읽어 func(10) = 10 + 3 = 13이다. print는 인자를 공백으로 구분하여 출력하므로 1 2 3 13이 출력된다.",
+    "explanation_eng": "b = 3 inside func is local, so global b (2) is unchanged. c is not assigned in func, so it reads global c (3): func(10) = 13. print separates arguments with spaces, so the output is 1 2 3 13."
+  },
+  {
+    "id": "2026_2_m_01_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_2_m_01_10.png",
+    "question": "아래 두 파일이 하나의 폴더에 있다고 가정하고, me.py 파일을 실행시킨 결과로 가장 알맞은 것을 보기에서 고르시오.\nAssuming that the two files below are in the same folder, select the option that best represents the output of executing me.py\n\n[math.py]\ndef square(n):\n    return n*n\n\nname = 'mathematics'\n\n[me.py]\nimport math as m\n\nprint(__name__)",
+    "options": [
+      {
+        "text": "math",
+        "isCorrect": false
+      },
+      {
+        "text": "__main__",
+        "isCorrect": true
+      },
+      {
+        "text": "m",
+        "isCorrect": false
+      },
+      {
+        "text": "me",
+        "isCorrect": false
+      },
+      {
+        "text": "mathematics",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      },
+      {
+        "text": "__math__",
+        "isCorrect": false
+      }
+    ],
+    "answers": "__main__",
+    "correctAnswerRate": null,
+    "explanation_kor": "me.py는 직접 실행되는 스크립트이므로 그 안의 __name__은 '__main__'이다. import math as m은 모듈을 m이라는 이름으로 가져올 뿐 me.py의 __name__에는 영향을 주지 않는다. (m.__name__이었다면 모듈 이름이 출력되었을 것이다.)",
+    "explanation_eng": "me.py is the script being run directly, so its own __name__ is '__main__'. import math as m only binds a module to the name m and does not change me.py's __name__. (Printing m.__name__ would have shown the module's name instead.)"
+  }
+]

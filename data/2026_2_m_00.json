@@ -1,0 +1,285 @@
+[
+  {
+    "id": "2026_2_m_00_1",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\na = 2\nb = 3\nc = 1\n\nprint(b / a+c)",
+    "options": null,
+    "answers": "2.5",
+    "correctAnswerRate": "",
+    "explanation_kor": "연산자 우선순위에 따라 나눗셈이 덧셈보다 먼저 계산된다. b / a = 3 / 2 = 1.5이고, 여기에 c(1)를 더해 2.5가 된다. Python 3에서 두 정수의 / 연산 결과는 float이다.",
+    "explanation_eng": "Division has higher precedence than addition, so b / a = 1.5 is computed first, then c (1) is added, giving 2.5. In Python 3, / between two integers returns a float."
+  },
+  {
+    "id": "2026_2_m_00_2",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nS = {3, (3), (3,), (3, 3), '3', '33'}\nL = [3, (3, 3), (3, 3, 3), '3']\n\nprint(len(S) + len(L))",
+    "options": [
+      {
+        "text": "9",
+        "isCorrect": true
+      },
+      {
+        "text": "10",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "text": "7",
+        "isCorrect": false
+      },
+      {
+        "text": "8",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      }
+    ],
+    "answers": "9",
+    "correctAnswerRate": null,
+    "explanation_kor": "(3)은 괄호로 감싼 정수 3일 뿐 튜플이 아니므로 집합에서 3과 중복되어 제거된다. 따라서 S = {3, (3,), (3, 3), '3', '33'}으로 원소는 5개다. 리스트 L은 중복 제거가 없으므로 4개다. 5 + 4 = 9.",
+    "explanation_eng": "(3) is just the integer 3 in parentheses, not a tuple, so it duplicates 3 and is removed from the set. S = {3, (3,), (3, 3), '3', '33'} has 5 elements. The list L keeps all 4 elements. 5 + 4 = 9."
+  },
+  {
+    "id": "2026_2_m_00_3",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nL = [1, 2, 3, 4, 5]\nL[2:] = '34'\n\ntotal = 0\nfor n in L:\n    total += int(n)\n\nprint(total)",
+    "options": null,
+    "answers": "10",
+    "correctAnswerRate": "",
+    "explanation_kor": "슬라이스 대입 L[2:] = '34'는 문자열을 반복 가능한 객체로 보고 문자 하나씩 넣는다. 따라서 L = [1, 2, '3', '4']가 된다. int()로 변환하여 더하면 1 + 2 + 3 + 4 = 10.",
+    "explanation_eng": "Slice assignment L[2:] = '34' treats the string as an iterable and inserts each character, so L = [1, 2, '3', '4']. Summing int() of each gives 1 + 2 + 3 + 4 = 10."
+  },
+  {
+    "id": "2026_2_m_00_4",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nL1 = [1, [2], (3,), {4}]\nL2 = L1.copy()\n\nL1[1] = [2.0]\nL1[3].add(5)\n\nprint(L2)",
+    "options": [
+      {
+        "text": "[1, [2], (3,), {4, 5}]",
+        "isCorrect": true
+      },
+      {
+        "text": "[1, [[2.0]], (3,), {4, 5}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, [2], (3,), {4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, [2.0], (3,), {4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[1, [2.0], (3,), {4, 5}]",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      }
+    ],
+    "answers": "[1, [2], (3,), {4, 5}]",
+    "correctAnswerRate": null,
+    "explanation_kor": "copy()는 얕은 복사이므로 L2는 L1과 같은 내부 객체를 참조한다. L1[1] = [2.0]은 L1의 칸에 새 리스트를 대입한 것이라 L2[1]은 여전히 [2]이다. 반면 L1[3].add(5)는 공유된 집합 객체 자체를 변경하므로 L2[3]도 {4, 5}가 된다. 결과: [1, [2], (3,), {4, 5}].",
+    "explanation_eng": "copy() is a shallow copy, so L2 shares the inner objects with L1. L1[1] = [2.0] rebinds only L1's slot, so L2[1] stays [2]. L1[3].add(5) mutates the shared set, so L2[3] becomes {4, 5}. Output: [1, [2], (3,), {4, 5}]."
+  },
+  {
+    "id": "2026_2_m_00_5",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\nL = [True, 'True', None, 'False', 0, '0']\n\ntotal = 0\nn = 0\n\nwhile n<len(L):\n    if L[n]:\n        total += 1\n    else:\n        total -= 1\n    n+=1\n\nprint(total)",
+    "options": null,
+    "answers": "2",
+    "correctAnswerRate": "",
+    "explanation_kor": "참(truthy)인 값: True, 'True', 'False', '0' (비어 있지 않은 문자열은 모두 참) → 4개, +4. 거짓(falsy)인 값: None, 0 → 2개, -2. 따라서 total = 4 - 2 = 2.",
+    "explanation_eng": "Truthy values: True, 'True', 'False', '0' (any non-empty string is truthy) → +4. Falsy values: None, 0 → -2. total = 4 - 2 = 2."
+  },
+  {
+    "id": "2026_2_m_00_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\ndef func1(a, b):\n    return a, b\n\ndef func2(c, d):\n    return c, d\n\nresult = func1(1, 9) + func2(9, 1)\n\nprint(set(result))",
+    "options": [
+      {
+        "text": "{1, 9}",
+        "isCorrect": true
+      },
+      {
+        "text": "{1, 9, 9, 1}",
+        "isCorrect": false
+      },
+      {
+        "text": "{(1, 9), (9, 1)}",
+        "isCorrect": false
+      },
+      {
+        "text": "{(1, 9)}",
+        "isCorrect": false
+      },
+      {
+        "text": "{(1, 9, 9, 1)}",
+        "isCorrect": false
+      },
+      {
+        "text": "Error",
+        "isCorrect": false
+      }
+    ],
+    "answers": "{1, 9}",
+    "correctAnswerRate": null,
+    "explanation_kor": "두 함수는 튜플 (1, 9)와 (9, 1)을 반환하고, + 연산으로 이어 붙여 result = (1, 9, 9, 1)이 된다. set()은 중복을 제거하므로 {1, 9}가 출력된다.",
+    "explanation_eng": "Both functions return tuples (1, 9) and (9, 1); + concatenates them into (1, 9, 9, 1). set() removes duplicates, printing {1, 9}."
+  },
+  {
+    "id": "2026_2_m_00_7",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\ndef func(a,*b, **c):\n    L = list(c.values())\n    return sum(L)\n\nprint(func(1, b=2, c=3))",
+    "options": [
+      {
+        "text": "5",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      }
+    ],
+    "answers": "5",
+    "correctAnswerRate": null,
+    "explanation_kor": "1은 위치 인자로 a에 들어가고, *b에는 남은 위치 인자가 없어 빈 튜플이 된다. b=2, c=3은 키워드 인자이므로 모두 **c에 {'b': 2, 'c': 3}으로 모인다. 값의 합은 2 + 3 = 5.",
+    "explanation_eng": "1 goes to a; *b gets an empty tuple since there are no extra positional args. b=2 and c=3 are keyword args, so they are collected into **c as {'b': 2, 'c': 3}. Sum of values = 5."
+  },
+  {
+    "id": "2026_2_m_00_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\ndef func(a):\n    global b\n    a, b = 3, 4\n    return 5\n\na, b = 1, 2\nc = func(3)\n\nprint(a+b+c)",
+    "options": [
+      {
+        "text": "10",
+        "isCorrect": true
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "text": "7",
+        "isCorrect": false
+      },
+      {
+        "text": "8",
+        "isCorrect": false
+      },
+      {
+        "text": "9",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "12",
+        "isCorrect": false
+      }
+    ],
+    "answers": "10",
+    "correctAnswerRate": null,
+    "explanation_kor": "함수 안의 a는 매개변수(지역 변수)이므로 전역 a는 1로 유지된다. b는 global로 선언되어 전역 b가 4로 바뀐다. c = 5. 따라서 1 + 4 + 5 = 10.",
+    "explanation_eng": "Inside func, a is a local parameter, so global a stays 1. b is declared global, so global b becomes 4. c = 5. Result: 1 + 4 + 5 = 10."
+  },
+  {
+    "id": "2026_2_m_00_9",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "아래 코드를 실행한 결과로 가장 적절한 값은?\nWhat is the expected output of the code below?\n\ntotal = 0\nfor n1 in range(3):\n    for n2 in range(3):\n        total = n1+n2\n    break\n\nprint(total)",
+    "options": null,
+    "answers": "2",
+    "correctAnswerRate": "",
+    "explanation_kor": "break는 바깥 for문 안에 있으므로, 안쪽 for문이 끝까지 실행된 뒤 바깥 반복의 첫 회차(n1 = 0)에서 종료된다. 안쪽 반복의 마지막 값은 n2 = 2이므로 total = 0 + 2 = 2.",
+    "explanation_eng": "The break belongs to the outer loop, so the inner loop runs fully once (n1 = 0) and then the outer loop stops. The last inner iteration has n2 = 2, so total = 0 + 2 = 2."
+  },
+  {
+    "id": "2026_2_m_00_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "image": "data/img/2026_2_m_00_10.png",
+    "question": "아래 두 코드를 한 폴더에 두고, me.py 파일을 실행한 결과로 가장 적절한 값은?\nWhat is the expected output when placing both code files in the same directory and running me.py?\n\n[func.py]\ndef square(n):\n    return n*n\n\npi = 3.14\nname = 'me'\n\n[me.py]\nimport func as f\n\nprint(f.__name__)",
+    "options": [
+      {
+        "text": "func",
+        "isCorrect": true
+      },
+      {
+        "text": "me",
+        "isCorrect": false
+      },
+      {
+        "text": "func.py",
+        "isCorrect": false
+      },
+      {
+        "text": "me.py",
+        "isCorrect": false
+      },
+      {
+        "text": "f",
+        "isCorrect": false
+      },
+      {
+        "text": "f.py",
+        "isCorrect": false
+      },
+      {
+        "text": "3.14",
+        "isCorrect": false
+      }
+    ],
+    "answers": "func",
+    "correctAnswerRate": null,
+    "explanation_kor": "import func as f는 모듈 func를 f라는 별칭으로 가져올 뿐, 모듈의 __name__ 속성은 원래 모듈 이름인 'func'이다. (별칭은 변수 이름일 뿐이며, 실행 중인 me.py의 __name__은 '__main__'이다.)",
+    "explanation_eng": "import func as f only binds the module func to the alias f; the module's __name__ attribute is still its real name, 'func'. (The alias is just a variable name; me.py itself would have __name__ == '__main__'.)"
+  }
+]

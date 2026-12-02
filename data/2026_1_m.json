@@ -1,0 +1,326 @@
+[
+  {
+    "id": "2026_1_m_1",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "Enter the correct output for the following code execution.\n아래 코드의 실행 결과로 알맞은 값을 입력하세요.\n\na = 1\nb = 2\nc = 3\nprint(b / a + c)",
+    "options": null,
+    "answers": "5.0",
+    "correctAnswerRate": "",
+    "explanation_kor": "나눗셈이 덧셈보다 먼저 계산된다. b / a = 2 / 1 = 2.0이고 c(3)를 더하면 5.0이다. Python 3에서 두 정수의 / 연산 결과는 float이므로 5가 아니라 5.0이 출력된다.",
+    "explanation_eng": "Division is evaluated before addition: b / a = 2.0, plus c (3) gives 5.0. In Python 3, / between two integers returns a float, so the output is 5.0, not 5."
+  },
+  {
+    "id": "2026_1_m_2",
+    "type": "saq",
+    "language": "python",
+    "tags": [],
+    "question": "Enter the correct output for the following code execution.\n아래 코드의 실행 결과로 알맞은 값을 입력하세요.\n\ns1 = \"abc\"\ns2 = s1[::] + s1[::-1]\nprint(s2)",
+    "options": null,
+    "answers": "abccba",
+    "correctAnswerRate": "",
+    "explanation_kor": "s1[::]는 문자열 전체 'abc'이고, s1[::-1]은 역순 'cba'이다. 두 문자열을 이어 붙이면 'abccba'가 된다.",
+    "explanation_eng": "s1[::] is the whole string 'abc' and s1[::-1] is its reverse 'cba'. Concatenated, they give 'abccba'."
+  },
+  {
+    "id": "2026_1_m_3",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\nL1 = [0, [1, 2], {3, 4}]\nL2 = L1[:]\n\nL1[1].append([3])\nL1[0] = 9\n\nprint(L2)",
+    "options": [
+      {
+        "text": "[0, [1, 2, 3], {3, 4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[9, [1, 2, 3], {3, 4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[9, [1, 2, [3]], {3, 4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[9, [1, 2], {3, 4}]",
+        "isCorrect": false
+      },
+      {
+        "text": "[0, [1, 2, [3]], {3, 4}]",
+        "isCorrect": true
+      },
+      {
+        "text": "[0, [1, 2], {3, 4}]",
+        "isCorrect": false
+      }
+    ],
+    "answers": "[0, [1, 2, [3]], {3, 4}]",
+    "correctAnswerRate": null,
+    "explanation_kor": "L1[:]는 얕은 복사이므로 L2는 L1과 같은 내부 리스트 [1, 2]를 공유한다. L1[1].append([3])는 공유 리스트에 리스트 [3]을 원소로 추가하므로 L2[1]도 [1, 2, [3]]이 된다. L1[0] = 9는 L1의 칸만 바꾸므로 L2[0]은 0 그대로다. 결과: [0, [1, 2, [3]], {3, 4}].",
+    "explanation_eng": "L1[:] is a shallow copy, so L2 shares the inner list [1, 2]. L1[1].append([3]) adds the list [3] as one element to that shared list, so L2[1] becomes [1, 2, [3]]. L1[0] = 9 rebinds only L1's slot, so L2[0] stays 0. Output: [0, [1, 2, [3]], {3, 4}]."
+  },
+  {
+    "id": "2026_1_m_4",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\nS = {1, (1), (1,), (1, 1), '1'}\nprint(len(S))",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": true
+      },
+      {
+        "text": "6",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      }
+    ],
+    "answers": "4",
+    "correctAnswerRate": null,
+    "explanation_kor": "(1)은 괄호로 감싼 정수 1이라 1과 중복되어 제거된다. 남는 원소는 1, (1,), (1, 1), '1'로 4개다. 튜플 (1,)과 (1, 1)은 서로 다른 값이고, 문자열 '1'은 정수 1과 다르다.",
+    "explanation_eng": "(1) is just the integer 1, so it duplicates 1. The remaining elements are 1, (1,), (1, 1), and '1' — 4 in total. (1,) and (1, 1) are different tuples, and the string '1' differs from the int 1."
+  },
+  {
+    "id": "2026_1_m_5",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\nscore = dict()\nscore['Park'] = 99\nscore[('Park', 'Kim')] = (100, 90)\nscore[('Kim', 'Park')] = (80, 70)\n\nprint(score['Park'])",
+    "options": [
+      {
+        "text": "99",
+        "isCorrect": true
+      },
+      {
+        "text": "70",
+        "isCorrect": false
+      },
+      {
+        "text": "80",
+        "isCorrect": false
+      },
+      {
+        "text": "90",
+        "isCorrect": false
+      },
+      {
+        "text": "KeyError",
+        "isCorrect": false
+      },
+      {
+        "text": "100",
+        "isCorrect": false
+      }
+    ],
+    "answers": "99",
+    "correctAnswerRate": null,
+    "explanation_kor": "튜플 ('Park', 'Kim')과 ('Kim', 'Park')은 'Park' 키와 별개인 독립된 키다. 따라서 score['Park']는 처음 저장한 99 그대로다.",
+    "explanation_eng": "The tuple keys ('Park', 'Kim') and ('Kim', 'Park') are separate keys, independent of 'Park'. So score['Park'] is still 99."
+  },
+  {
+    "id": "2026_1_m_6",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\nL = [False]\n\nif L:\n    L.append(True)\nif L:\n    L.clear()\nif L:\n    L.append(False)\n\nprint(len(L))",
+    "options": [
+      {
+        "text": "0",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "4",
+        "isCorrect": false
+      }
+    ],
+    "answers": "0",
+    "correctAnswerRate": null,
+    "explanation_kor": "[False]는 원소가 있는 리스트이므로 참이다 → True 추가, L = [False, True]. 두 번째 if도 참 → clear()로 L = []. 빈 리스트는 거짓이므로 세 번째 if는 실행되지 않는다. len(L) = 0.",
+    "explanation_eng": "[False] is a non-empty list, so it is truthy → append True. The second if is also truthy → clear() makes L empty. An empty list is falsy, so the third if is skipped. len(L) = 0."
+  },
+  {
+    "id": "2026_1_m_7",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\ntotal = 0\n\nfor a in range(3):\n    total += 1\n    while a < 0:\n        total += 1\n        break\n\nprint(total)",
+    "options": [
+      {
+        "text": "4",
+        "isCorrect": false
+      },
+      {
+        "text": "5",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": true
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "0",
+        "isCorrect": false
+      }
+    ],
+    "answers": "3",
+    "correctAnswerRate": null,
+    "explanation_kor": "a는 0, 1, 2로 3번 반복하며 매번 total이 1씩 증가한다. a < 0은 한 번도 참이 아니므로 while문 내부는 실행되지 않는다. total = 3.",
+    "explanation_eng": "The for loop runs 3 times (a = 0, 1, 2), adding 1 each time. a < 0 is never true, so the while body never runs. total = 3."
+  },
+  {
+    "id": "2026_1_m_8",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func(*data):\n    for n in data:\n        if n==1:\n            return 1\n        elif n==2:\n            return 2\n        elif n==3:\n            return 3\n        else:\n            return None\n    return -1\n\nval = [3, 1, 2]\nprint(func(val))",
+    "options": [
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "[3, 1, 2]",
+        "isCorrect": false
+      },
+      {
+        "text": "-1",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": false
+      },
+      {
+        "text": "None",
+        "isCorrect": true
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      }
+    ],
+    "answers": "None",
+    "correctAnswerRate": null,
+    "explanation_kor": "func(val)는 리스트 하나를 인자로 넘기므로 data = ([3, 1, 2],)이다. 첫 n은 리스트 [3, 1, 2]이고 1, 2, 3 어느 것과도 같지 않아 else에서 None을 반환한다. (func(*val)이었다면 3이 반환되었을 것이다.)",
+    "explanation_eng": "func(val) passes the list as a single argument, so data = ([3, 1, 2],). The first n is the list [3, 1, 2], which equals none of 1, 2, 3, so the else branch returns None. (func(*val) would have returned 3.)"
+  },
+  {
+    "id": "2026_1_m_9",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following is the most appropriate output of the code?\n\ndef func(a, b=1, **c):\n    return len(c)\n\nresult = func(1, b=2, c=3)\n\nprint(result)",
+    "options": [
+      {
+        "text": "0",
+        "isCorrect": false
+      },
+      {
+        "text": "2",
+        "isCorrect": false
+      },
+      {
+        "text": "{}",
+        "isCorrect": false
+      },
+      {
+        "text": "3",
+        "isCorrect": false
+      },
+      {
+        "text": "{'c': 3}",
+        "isCorrect": false
+      },
+      {
+        "text": "1",
+        "isCorrect": true
+      }
+    ],
+    "answers": "1",
+    "correctAnswerRate": null,
+    "explanation_kor": "1은 a에, b=2는 이름이 같은 매개변수 b에 들어간다. 남은 키워드 인자 c=3만 **c에 {'c': 3}으로 모이므로 len(c) = 1.",
+    "explanation_eng": "1 goes to a and b=2 binds to the parameter b. Only the remaining keyword argument c=3 is collected into **c as {'c': 3}, so len(c) = 1."
+  },
+  {
+    "id": "2026_1_m_10",
+    "type": "mcq",
+    "language": "python",
+    "tags": [],
+    "question": "Which of the following function calls for func defined below will result in an error?\n다음 중 아래 정의된 func 함수를 호출 할 때 에러가 발생하는 보기를 하나 고르시오.\n\ndef func(a, /, b, *, c):\n    pass",
+    "options": [
+      {
+        "text": "func(-1, b=-2, c=-3)",
+        "isCorrect": false
+      },
+      {
+        "text": "func(1, 2, c=100)",
+        "isCorrect": false
+      },
+      {
+        "text": "func(0, 0, c=0)",
+        "isCorrect": false
+      },
+      {
+        "text": "func(a=10, b=20, c=30)",
+        "isCorrect": true
+      },
+      {
+        "text": "func(10, 20, c=30)",
+        "isCorrect": false
+      },
+      {
+        "text": "func(5, b=10, c=15)",
+        "isCorrect": false
+      },
+      {
+        "text": "func(10, b=20, c=30)",
+        "isCorrect": false
+      }
+    ],
+    "answers": "func(a=10, b=20, c=30)",
+    "correctAnswerRate": null,
+    "explanation_kor": "/ 앞의 a는 위치 전용(positional-only) 매개변수라 a=10처럼 키워드로 전달하면 TypeError가 발생한다. b는 위치·키워드 모두 가능하고, * 뒤의 c는 키워드 전용이다. 나머지 보기는 모두 a를 위치로, c를 키워드로 전달하므로 정상 실행된다.",
+    "explanation_eng": "a comes before /, so it is positional-only; passing it as a=10 raises a TypeError. b can be positional or keyword, and c (after *) is keyword-only. All other options pass a positionally and c by keyword, so they run fine."
+  }
+]

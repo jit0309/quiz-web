@@ -13,22 +13,26 @@
 
 ## 시험 id 규칙
 `{연도}_{학기}_{m|f}` — m=중간, f=기말. 예: `2023_1_m`, `2024_2_f`. 응용데이터분석은 `ada_` 접두사(`ada_2024_1_m`).
+분반이 있는 시험은 `_00`, `_01`을 뒤에 붙인다(예: `2026_2_m_00` = 2026-2 중간고사 00분반).
 새 시험 추가 = `data/<id>.json` 생성 + `index.html`의 `EXAMS`/`EXAMS_ADA`에 항목 추가.
 
 ## 문제 JSON 스키마
 배열 안의 객체:
 ```
 id            "<시험id>_<번호>"  (파일명과 반드시 일치시킬 것)
-type          "mcq" (대부분) | "saq"
+type          "mcq" | "saq"(주관식, options 없음)
 language      "python"
 tags          []
 question      "문제 문장\n\n코드"   ← 코드는 문장 뒤 빈 줄(\n\n) 다음에 붙임. 렌더러가 첫 단락=문장, 나머지=코드로 분리
-options       [{ "text": "...", "isCorrect": true|false }]
-answers       정답 텍스트 또는 null (렌더링엔 options.isCorrect가 쓰임)
+options       [{ "text": "...", "isCorrect": true|false }]   ← 정답 1개=단일선택, 2개 이상=복수선택(모두 골라야 정답), 없음(주관식)
+answers       객관식: 정답 텍스트 또는 null / 주관식: 정답 문자열(채점에 쓰임). 선택적으로 `acceptedAnswers: ["..."]`로 추가 허용 답안 지정
 explanation_kor / explanation_eng   한/영 해설
-image         (선택) base64 data URI — 외부 파일 대신 JSON에 임베드
+image         (선택) 이미지 경로 `data/img/<문제id>.png` (용량 때문에 base64 임베드 대신 파일 경로 사용)
 ```
-로딩 시 `question`이 null이거나 `options`가 비었거나 `isCorrect`가 하나도 없는 문제는 **조용히 제외**된다. 문제가 안 보이면 이 조건부터 확인.
+로딩 시 `question`이 null이거나, 객관식인데 `isCorrect`가 하나도 없거나, 주관식인데 `answers`가 비어 있는 문제는 **조용히 제외**된다. 문제가 안 보이면 이 조건부터 확인.
+
+주관식 채점: 공백 제거, 따옴표 종류 통일, 바깥 따옴표·끝 세미콜론 무시 후 `answers`와 정확히 비교(대소문자 구분). 표기가 여러 가지인 코드형 답은 오채점될 수 있으니 `acceptedAnswers`를 추가한다.
+시트 `틀린문항` 형식: 객관식 `3→5`, 복수선택 `8→1+3`, 주관식 `9→"입력한 답"`.
 
 ## 데이터 수정 시 체크리스트
 1. 코드가 있는 문제는 실제로 실행(또는 손으로 추적)해 정답/해설을 검증한다.
