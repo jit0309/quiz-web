@@ -262,7 +262,7 @@
     "tags": [
       "class"
     ],
-    "question": "Please write the most appropriate output for the code.\n\nclass Book():\n    page = 0\n    def __init__(self):\n        Book.page += 1\n\nb1 = Book()\nb2 = Book()\nb3 = Book()\n\nL = [b1.page, b2.page, b3.page]\nprint(sum(L))",
+    "question": "Enter the output of the following code.\n아래 코드의 실행 결과를 입력하세요.\n\nclass Book():\n    page = 0\n    def __init__(self):\n        Book.page += 1\n\nb1 = Book()\nb2 = Book()\nb3 = Book()\n\nL = [b1.page, b2.page, b3.page]\nprint(sum(L))",
     "options": null,
     "answers": "9",
     "correctAnswerRate": "",

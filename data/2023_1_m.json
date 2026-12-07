@@ -111,8 +111,8 @@
     ],
     "answers": null,
     "correctAnswerRate": 0,
-    "explanation_kor": "s[-5:0]은 인덱스 5부터 0까지인데 역방향이므로 빈 문자열이 되어 len()의 결과는 0입니다.",
-    "explanation_eng": "s[-5:0] goes from index 5 to 0 which is backward, resulting in an empty string with length 0."
+    "explanation_kor": "s는 \"HelloWorld\"(길이 10)이므로 s[-5]는 인덱스 5이다. s[-5:0]은 step이 +1인데 시작(5)이 끝(0)보다 뒤에 있어 아무것도 선택되지 않으므로 빈 문자열이고, len()은 0이다.",
+    "explanation_eng": "s is \"HelloWorld\" (length 10), so s[-5] is index 5. s[-5:0] uses the default step of +1, but the start (5) comes after the end (0), so nothing is selected. The result is an empty string, and len() is 0."
   },
   {
     "id": "2023_1_m_4",

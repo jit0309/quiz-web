@@ -298,7 +298,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2023_1_f_9.png",
-    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 24번 라인에 들어갈 적절하지 않은 CSS를 고르세요.\nPlease choose the inappropriate CSS for the Line #24 on the HTML document to create the webpage (right).",
+    "question": "다음 중 좌측 HTML 문서에서 오른쪽 웹페이지를 만들기 위해 24번 라인에 들어갈 적절하지 않은 JavaScript 코드를 고르세요.\nPlease choose the inappropriate JavaScript code for the Line #24 on the HTML document to create the webpage (right).",
     "options": [
       {
         "text": "let elements = document.querySelectorAll('.department');",

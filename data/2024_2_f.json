@@ -224,7 +224,7 @@
     "tags": [
       "class"
     ],
-    "question": "Please write the most appropriate output for the code.\n\nclass Person():\n    count = 0\n\n    def __init__(self):\n        Person.count += 1\n\n\np1 = Person()\np2 = Person()\n\nval = sum( [p1.count, p2.count, Person.count] )\nprint(val)",
+    "question": "Enter the output of the following code.\n아래 코드의 실행 결과를 입력하세요.\n\nclass Person():\n    count = 0\n\n    def __init__(self):\n        Person.count += 1\n\n\np1 = Person()\np2 = Person()\n\nval = sum( [p1.count, p2.count, Person.count] )\nprint(val)",
     "options": null,
     "answers": "6",
     "correctAnswerRate": "",
@@ -375,7 +375,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2024_2_f_11.jpg",
-    "question": "Imagine that you selected Giselle and Ningning from the following HTML, and clicked the 'Submit' button.\nThen, the web browser will move to result.html.\nPlease choose the most appropriate code to fill in the white box right after result.html on thr URL bar.\n아래 HTML 문서에서 Giselle 과 Ningning을 선택하고 Submit 버튼을 클릭했다고 칩시다.\n그럼 웹 브라우저는 result.html 페이지로 이동하게 될 겁니다.\n이 때 브라우저 URL 바에서 result.html에 뒤이어 흰색 박스에 들어갈 가장 적절한 값을 고르세요.",
+    "question": "Imagine that you selected Giselle and Ningning from the following HTML, and clicked the 'Submit' button.\nThen, the web browser will move to result.html.\nPlease choose the most appropriate code to fill in the white box right after result.html on the URL bar.\n아래 HTML 문서에서 Giselle 과 Ningning을 선택하고 Submit 버튼을 클릭했다고 칩시다.\n그럼 웹 브라우저는 result.html 페이지로 이동하게 될 겁니다.\n이 때 브라우저 URL 바에서 result.html에 뒤이어 흰색 박스에 들어갈 가장 적절한 값을 고르세요.",
     "options": [
       {
         "text": "$checkbox=g&checkbox=n",

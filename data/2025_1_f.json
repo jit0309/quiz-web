@@ -45,7 +45,7 @@
     "tags": [
       "function"
     ],
-    "question": "Please choose the most appropriate code to call the for the following add function:\n아래 함수를 호출할 수 있는 코드를 보기에서 고르세요.\n\ndef add(a, *, b):\n    return a+b",
+    "question": "Please choose the most appropriate code to call the following add function:\n아래 함수를 호출할 수 있는 코드를 보기에서 고르세요.\n\ndef add(a, *, b):\n    return a+b",
     "options": [
       {
         "text": "add(1, b=2)",

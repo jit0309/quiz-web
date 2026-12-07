@@ -302,7 +302,7 @@
     "language": "python",
     "tags": [],
     "image": "data/img/2025_2_f_10.png",
-    "question": "웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 체크박스 버튼으로 Saja Boys 멤버 중 하나를 선택할 수 있습니다.\nJinu와 Abby를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 result.html으로 전송됩니다.\n이 때, 하단 그림의 URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\nWhen you open the HTML page in a web browser, you can choose one of the members using the checkbox buttons (as shown on the right).\nIf you select 'Jinu' and 'Abby' then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.",
+    "question": "웹 브라우저로 아래 HTML 문서를 열면, 우측과 같이 체크박스 버튼으로 Saja Boys 멤버를 여러 명 선택할 수 있습니다.\nJinu와 Abby를 선택한 뒤 Submit 버튼을 클릭하면 GET 방식으로 선택된 값이 result.html으로 전송됩니다.\n이 때, 하단 그림의 URL에 표시될 쿼리 문자열 중 노란색 박스에 들어갈 올바른 값을 고르세요.\nWhen you open the HTML page in a web browser, you can choose one or more members using the checkbox buttons (as shown on the right).\nIf you select 'Jinu' and 'Abby' then click Submit, the form will send the data via the GET method.\nWhat query string should appear in the URL? Choose the most appropriate one for the yellow box.",
     "options": [
       {
         "text": "?member=j,a",

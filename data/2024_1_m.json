@@ -276,7 +276,7 @@
     "tags": [
       "function"
     ],
-    "question": "Write the most appropriate answer for the output of the following code\n\ndef func(f1, f2, value=[1,2,3]):\n    a = f2(value)\n    b = f1(a)\n    return b\n\nresult = func(lambda x: x-1, len)\nprint(result)",
+    "question": "Choose the most appropriate answer for the output of the following code\n\ndef func(f1, f2, value=[1,2,3]):\n    a = f2(value)\n    b = f1(a)\n    return b\n\nresult = func(lambda x: x-1, len)\nprint(result)",
     "options": [
       {
         "text": "Error",
