@@ -279,7 +279,14 @@
     "answers": "#course { color: red; }",
     "correctAnswerRate": "",
     "explanation_kor": "Web/Python class는 id=\"course\"인 h1 요소이므로 id 선택자를 사용해 #course { color: red; }로 빨간색을 지정한다. 이 HTML에는 h1이 하나뿐이라 h1 { color: red; }나 h1#course { color: red; }도 같은 결과를 내며 정답으로 인정할 수 있다(원본 문항은 서술형 응답란으로 제공됨).",
-    "explanation_eng": "Web/Python class is the h1 with id=\"course\", so the id selector #course { color: red; } makes it red. Because this page has only one h1, h1 { color: red; } or h1#course { color: red; } produce the same result and are also acceptable (the original question provides a free-text answer box)."
+    "explanation_eng": "Web/Python class is the h1 with id=\"course\", so the id selector #course { color: red; } makes it red. Because this page has only one h1, h1 { color: red; } or h1#course { color: red; } produce the same result and are also acceptable (the original question provides a free-text answer box).",
+    "acceptedAnswers": [
+      "h1 { color: red; }",
+      "h1 { color: red }",
+      "h1#course { color: red; }",
+      "h1#course { color: red }",
+      "#course { color: red }"
+    ]
   },
   {
     "id": "2023_2_f_9",
@@ -292,6 +299,10 @@
     "answers": "function change_color(color) { document.getElementsByClassName(\"student\")[0].style.color = color; }",
     "correctAnswerRate": "",
     "explanation_kor": "버튼은 change_color('red'), change_color('blue')를 호출하므로 매개변수 하나를 받는 change_color 함수를 정의해야 한다. Lee는 class가 student인 첫 번째 요소이므로 document.getElementsByClassName(\"student\")[0]으로 선택해 style.color에 전달받은 색을 지정한다. document.querySelector(\".student\")나 document.querySelectorAll(\"p\")[1]처럼 Lee 요소 하나를 선택하는 코드도 정답이다. [0] 없이 getElementsByClassName(\"student\").style을 쓰면 요소 목록에는 style이 없어 동작하지 않는다(원본 문항은 서술형 응답란으로 제공됨).",
-    "explanation_eng": "The buttons call change_color('red') and change_color('blue'), so define change_color with one parameter. Lee is the first element with class student, so select it with document.getElementsByClassName(\"student\")[0] and set its style.color. Any code selecting just Lee, such as document.querySelector(\".student\") or document.querySelectorAll(\"p\")[1], is also correct. Without [0], getElementsByClassName(\"student\").style fails because a collection has no style (the original question provides a free-text answer box)."
+    "explanation_eng": "The buttons call change_color('red') and change_color('blue'), so define change_color with one parameter. Lee is the first element with class student, so select it with document.getElementsByClassName(\"student\")[0] and set its style.color. Any code selecting just Lee, such as document.querySelector(\".student\") or document.querySelectorAll(\"p\")[1], is also correct. Without [0], getElementsByClassName(\"student\").style fails because a collection has no style (the original question provides a free-text answer box).",
+    "acceptedAnswers": [
+      "function change_color(color) { document.querySelector(\".student\").style.color = color; }",
+      "function change_color(color) { document.querySelectorAll(\"p\")[1].style.color = color; }"
+    ]
   }
 ]

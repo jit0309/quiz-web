@@ -77,7 +77,7 @@
         "isCorrect": false
       },
       {
-        "text": "3",
+        "text": "10",
         "isCorrect": false
       }
     ],
@@ -224,7 +224,7 @@
     "tags": [
       "class"
     ],
-    "question": "Please choose the most appropriate output for the code.\n\nclass Person():\n    count = 0\n\n    def __init__(self):\n        Person.count += 1\n\n\np1 = Person()\np2 = Person()\n\nval = sum( [p1.count, p2.count, Person.count] )\nprint(val)",
+    "question": "Please write the most appropriate output for the code.\n\nclass Person():\n    count = 0\n\n    def __init__(self):\n        Person.count += 1\n\n\np1 = Person()\np2 = Person()\n\nval = sum( [p1.count, p2.count, Person.count] )\nprint(val)",
     "options": null,
     "answers": "6",
     "correctAnswerRate": "",

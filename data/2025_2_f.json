@@ -172,7 +172,7 @@
     "type": "mcq",
     "language": "python",
     "tags": [],
-    "question": "아래 코드의 실행 결과가 Park 20이 되도록 노란색 빈칸에 들어갈 수 있는 코드를 모두 고르세요. (모두 맞춰야 정답)\nSelect all expressions that can fill the yellow blank so that the code below prints Park 20. (You must select all correct answers.)\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, age):\n        super().__init__(?)\n        self.age = age\n\ns = Student('Park', 20)\n\nprint(s.name, s.age) # output: Park 20",
+    "question": "아래 코드의 실행 결과가 Park 20이 되도록 ? 자리에 들어갈 수 있는 코드를 모두 고르세요. (모두 맞춰야 정답)\nSelect all expressions that can fill the ? placeholder so that the code below prints Park 20. (You must select all correct answers.)\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, age):\n        super().__init__(?)\n        self.age = age\n\ns = Student('Park', 20)\n\nprint(s.name, s.age) # output: Park 20",
     "options": [
       {
         "text": "self, name",
@@ -209,12 +209,16 @@
     "type": "saq",
     "language": "python",
     "tags": [],
-    "question": "특정 폴더에 아래 두 개의 파일 (my.py와 main.py) 만 존재합니다.\nmain.py를 실행했을 때 30과 -10이 출력되도록 하려면 main.py의 노란색 네모칸에 어떤 코드가 들어가야할까요?\nThere are only two files, my.py and main.py, in a specific folder.\nWhat code should be placed in the yellow box in main.py so that it outputs 30 and -10 when executed?\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\ndef div(a, b):\n    return a/b\n\n[main.py]\n?\nn, k = 10, 20\n\nprint(m.add(n, k)) # 30\nprint(m.sub(n, k)) # -10",
+    "question": "특정 폴더에 아래 두 개의 파일 (my.py와 main.py) 만 존재합니다.\nmain.py를 실행했을 때 30과 -10이 출력되도록 하려면 main.py의 ? 자리에 어떤 코드가 들어가야할까요?\nThere are only two files, my.py and main.py, in a specific folder.\nWhat code should be placed in the ? placeholder in main.py so that it outputs 30 and -10 when executed?\n\n[my.py]\ndef add(a, b):\n    return a+b\n\ndef sub(a, b):\n    return a-b\n\ndef div(a, b):\n    return a/b\n\n[main.py]\n?\nn, k = 10, 20\n\nprint(m.add(n, k)) # 30\nprint(m.sub(n, k)) # -10",
     "options": null,
     "answers": "import my as m",
     "correctAnswerRate": "",
     "explanation_kor": "main.py에서 m.add(...), m.sub(...)로 호출하므로 my 모듈을 m이라는 이름으로 사용할 수 있어야 한다. 대표 정답은 별칭을 붙여 가져오는 import my as m이며, 실행하면 30과 -10이 한 줄씩 출력된다. (import my 후 m = my처럼 써도 결과는 같다.)",
-    "explanation_eng": "main.py calls m.add(...) and m.sub(...), so the module my must be available under the name m. The representative answer is import my as m, which prints 30 and -10 on separate lines. (import my followed by m = my gives the same result.)"
+    "explanation_eng": "main.py calls m.add(...) and m.sub(...), so the module my must be available under the name m. The representative answer is import my as m, which prints 30 and -10 on separate lines. (import my followed by m = my gives the same result.)",
+    "acceptedAnswers": [
+      "import my\nm = my",
+      "import my; m = my"
+    ]
   },
   {
     "id": "2025_2_f_8",

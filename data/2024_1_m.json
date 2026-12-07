@@ -27,7 +27,7 @@
         "isCorrect": false
       },
       {
-        "text": "[1, '2', (3,), {4, 1}]",
+        "text": "[1, '2', (3,), {4}, [1]]",
         "isCorrect": false
       }
     ],
