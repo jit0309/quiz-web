@@ -93,7 +93,7 @@
     .ranking-home-btn:hover { background: #f5f0ff; transform: translateY(-2px); }
 
     /* ── 응원 메시지 & 댓글 ── */
-    .cheer-banner { margin-bottom:16px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#f5f0ff,#eef3ff); color:#5b3a8c; font-size:14px; font-weight:700; text-align:center; line-height:1.5; }
+    .cheer-banner { margin-bottom:16px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#f5f0ff,#eef3ff); color:#5b3a8c; font-size:14px; font-weight:700; text-align:center; line-height:1.5; white-space:pre-line; }
     .comment-box { margin-top:4px; }
     .side-card { margin-top:16px; }
     @media (min-width:960px) {
@@ -384,7 +384,7 @@
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbysikxCxqtc_gGQoIqB2T58nYnU7GD8e4iFBkBnjJ_aMWCGSpptLF_R0PtacHQvWrJ9Vw/exec';
 
 // 메인 화면 맨 위에 고정으로 보이는 응원 한마디
-const CHEER_MESSAGE = '📣 시험 화이팅하세요! 준비한 만큼 좋은 결과 있을 거예요 💪';
+const CHEER_MESSAGE = '📣 시험 화이팅하세요!\n준비한 만큼 좋은 결과 있을 거예요 💪';
 
 const EXAMS = [
   { id:'2023_1_m', label:'2023-1', sub:'중간고사', emoji:'📝', file:'data/2023_1_m.json' },
