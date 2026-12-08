@@ -600,16 +600,30 @@ function renderComments() {
     ? commentsCache.map(c => `<div class="comment-item"><div class="comment-meta"><b>${escHtml(c.nickname)}</b>${timeAgo(c.time)}</div>${escHtml(c.text)}</div>`).join('')
     : '<div class="comment-empty">첫 응원을 남겨보세요 🙌</div>';
 }
-async function loadComments() {
-  try {
-    const r = await fetch(SHEET_URL + '?action=comments');
-    const d = await r.json();
-    if (!d || !Array.isArray(d.comments)) throw new Error('not ready');
-    commentsCache = d.comments;
-    renderComments();
-  } catch {
-    document.getElementById('commentList').innerHTML = '<div class="comment-empty">댓글을 불러오지 못했어요</div>';
+// 직전에 본 목록을 먼저 보여주고(즉시), 최신 목록은 뒤에서 받아 바꿔 끼운다.
+let commentsLoading = null;
+function loadComments() {
+  if (commentsLoading) return commentsLoading;
+  if (!commentsCache.length) {
+    try { commentsCache = JSON.parse(localStorage.getItem('commentsCache') || '[]'); } catch { commentsCache = []; }
+    if (commentsCache.length) renderComments();
   }
+  commentsLoading = (async () => {
+    try {
+      const r = await fetch(SHEET_URL + '?action=comments');
+      const d = await r.json();
+      if (!d || !Array.isArray(d.comments)) throw new Error('not ready');
+      commentsCache = d.comments;
+      localStorage.setItem('commentsCache', JSON.stringify(commentsCache));
+      renderComments();
+    } catch {
+      if (!commentsCache.length)
+        document.getElementById('commentList').innerHTML = '<div class="comment-empty">댓글을 불러오지 못했어요</div>';
+    } finally {
+      commentsLoading = null;
+    }
+  })();
+  return commentsLoading;
 }
 // 서버 응답(1~3초)을 기다리지 않고 내 댓글을 먼저 보여준 뒤, 실패하면 되돌린다.
 async function postComment() {
@@ -642,6 +656,7 @@ async function postComment() {
 
 function init() {
   showCheer();
+  loadComments();   // 로그인 화면에 있는 동안 미리 받아둔다
   document.getElementById('commentInput').addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
   buildExamGrid();
   buildRankFilter();
