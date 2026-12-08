@@ -21,6 +21,12 @@ function doPost(e) {
     catch (err) { return json_({ status: 'error', message: String(err) }); }
   }
 
+  // 메인 화면 댓글 등록
+  if (data.action === 'comment') {
+    try { return addComment_(data); }
+    catch (err) { return json_({ status: 'error', message: String(err) }); }
+  }
+
   // 이하 기존 결과 저장 로직 (변경 없음)
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   if (sheet.getLastRow() === 0)
@@ -85,6 +91,7 @@ function adminRows_(data) {
 // 랭킹 조회용 (index.html의 fetchRankData가 GET으로 호출).
 // 랭킹 계산에 필요한 열만 돌려주고 이메일은 포함하지 않는다.
 function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'comments') return listComments_();
   const values = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();
   if (values.length < 2) return json_([]);
   const h = {};
@@ -102,4 +109,63 @@ function doGet(e) {
       };
     });
   return json_(rows);
+}
+
+/* ───────── 메인 화면 댓글 ─────────
+ * '댓글' 시트(없으면 자동 생성): 시간 | 닉네임 | 구글ID | 내용 | 숨김
+ * 부적절한 댓글은 시트에서 '숨김' 열에 아무 값(예: x)을 넣으면 화면에서 사라진다.
+ */
+function commentSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('댓글');
+  if (!sh) {
+    sh = ss.insertSheet('댓글');
+    sh.appendRow(['시간', '닉네임', '구글ID', '내용', '숨김']);
+  }
+  return sh;
+}
+
+function addComment_(data) {
+  const text = String(data.text || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const nick = String(data.nickname || '').trim().slice(0, 12);
+  const gid  = String(data.googleId || '');
+  if (!text || !nick || !gid) return json_({ status: 'error', message: 'invalid' });
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    const sh = commentSheet_();
+    const last = sh.getLastRow();
+    // 같은 계정이 20초 안에 또 쓰면 거절 (최근 30행만 확인)
+    if (last > 1) {
+      const from = Math.max(2, last - 29);
+      const rows = sh.getRange(from, 1, last - from + 1, 3).getValues();
+      for (let i = rows.length - 1; i >= 0; i--) {
+        if (String(rows[i][2]) === gid && Date.now() - new Date(rows[i][0]).getTime() < 20000)
+          return json_({ status: 'error', message: 'too fast' });
+      }
+    }
+    // 수식으로 해석되지 않도록 앞에 ' 를 붙여 저장
+    sh.appendRow([new Date(), nick, gid, "'" + text, '']);
+    return json_({ status: 'ok' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 최신 50개를 최신순으로. 구글ID·숨김 처리된 행은 내보내지 않는다.
+function listComments_() {
+  const values = commentSheet_().getDataRange().getValues();
+  const out = [];
+  for (let i = values.length - 1; i >= 1 && out.length < 50; i--) {
+    const r = values[i];
+    if (String(r[4]).trim() !== '') continue;
+    const t = r[0];
+    out.push({
+      time: t instanceof Date ? t.toISOString() : String(t),
+      nickname: String(r[1]),
+      text: String(r[3]).replace(/^'/, '')
+    });
+  }
+  return json_({ comments: out });
 }

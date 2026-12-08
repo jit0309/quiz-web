@@ -92,6 +92,29 @@
     }
     .ranking-home-btn:hover { background: #f5f0ff; transform: translateY(-2px); }
 
+    /* ── 응원 메시지 & 댓글 ── */
+    .cheer-banner { margin-bottom:16px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#f5f0ff,#eef3ff); color:#5b3a8c; font-size:14px; font-weight:700; text-align:center; line-height:1.5; }
+    .comment-box { margin-top:4px; }
+    .side-card { margin-top:16px; }
+    @media (min-width:960px) {
+      .container:has(#screen-select.active) { max-width:1080px; }
+      #screen-select.active { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:start; }
+      .side-card { margin-top:0; position:sticky; top:16px; }
+      .comment-list { max-height:calc(100vh - 300px); }
+    }
+    .comment-title { font-size:15px; font-weight:800; color:#333; margin-bottom:10px; }
+    .comment-form { display:flex; gap:8px; }
+    .comment-form input { flex:1; min-width:0; padding:11px 14px; border:2px solid #e8e8e8; border-radius:12px; font-size:14px; outline:none; }
+    .comment-form input:focus { border-color:#764ba2; }
+    .comment-form button { padding:0 16px; border:none; border-radius:12px; background:#764ba2; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+    .comment-form button:disabled { opacity:.5; cursor:default; }
+    .comment-msg { font-size:12px; color:#e53935; min-height:16px; margin:6px 2px 0; }
+    .comment-list { margin-top:8px; display:flex; flex-direction:column; gap:8px; max-height:320px; overflow-y:auto; }
+    .comment-item { padding:10px 12px; border-radius:12px; background:#f8f8fb; font-size:14px; color:#333; word-break:break-word; }
+    .comment-meta { font-size:11px; color:#999; margin-bottom:3px; }
+    .comment-meta b { color:#764ba2; font-size:12px; margin-right:6px; }
+    .comment-empty { font-size:13px; color:#aaa; text-align:center; padding:14px 0; }
+
     /* ── 과목 탭 ── */
     .subject-tabs { display:flex; gap:8px; margin-bottom:20px; }
     .subject-tab  { flex:1; padding:10px 14px; border:2px solid #e8e8e8; border-radius:14px; background:#fafafa; font-size:14px; font-weight:700; color:#888; cursor:pointer; text-align:center; transition:all .2s; }
@@ -265,7 +288,22 @@
       <div class="section-sub" id="selectSub">풀고 싶은 시험을 선택하세요</div>
       <div class="exam-grid" id="examGrid"></div>
       <button class="ranking-home-btn" onclick="showRankingScreen()">🏆 전체 랭킹 보기</button>
+
     </div>
+
+    <aside class="card side-card">
+      <div class="cheer-banner" id="cheerBanner"></div>
+
+      <div class="comment-box">
+        <div class="comment-title">💬 친구들에게 한마디</div>
+        <div class="comment-form">
+          <input type="text" id="commentInput" maxlength="100" placeholder="시험 보는 친구들에게 응원 남기기 (100자)" />
+          <button id="commentBtn" onclick="postComment()">등록</button>
+        </div>
+        <div class="comment-msg" id="commentMsg"></div>
+        <div class="comment-list" id="commentList"></div>
+      </div>
+    </aside>
   </div>
 
   <!-- ③ 퀴즈 -->
@@ -344,6 +382,9 @@
 <script>
 /* ═══════════════════ CONFIG ═══════════════════ */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbysikxCxqtc_gGQoIqB2T58nYnU7GD8e4iFBkBnjJ_aMWCGSpptLF_R0PtacHQvWrJ9Vw/exec';
+
+// 메인 화면 맨 위에 고정으로 보이는 응원 한마디
+const CHEER_MESSAGE = '📣 시험 화이팅하세요! 준비한 만큼 좋은 결과 있을 거예요 💪';
 
 const EXAMS = [
   { id:'2023_1_m', label:'2023-1', sub:'중간고사', emoji:'📝', file:'data/2023_1_m.json' },
@@ -539,7 +580,60 @@ function switchRankSubject(subj) {
 }
 
 /* ═══════════════════ INIT ═══════════════════ */
+/* ═══════════════════ 응원 메시지 & 댓글 ═══════════════════ */
+const COMMENT_COOLDOWN_MS = 20000;
+function showCheer() {
+  const el = document.getElementById('cheerBanner');
+  if (CHEER_MESSAGE) el.textContent = CHEER_MESSAGE; else el.style.display = 'none';
+}
+function timeAgo(iso) {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!isFinite(s) || s < 60) return '방금 전';
+  if (s < 3600) return Math.floor(s / 60) + '분 전';
+  if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+  return Math.floor(s / 86400) + '일 전';
+}
+async function loadComments() {
+  const list = document.getElementById('commentList');
+  try {
+    const r = await fetch(SHEET_URL + '?action=comments');
+    const d = await r.json();
+    if (!d || !Array.isArray(d.comments)) throw new Error('not ready');
+    list.innerHTML = d.comments.length
+      ? d.comments.map(c => `<div class="comment-item"><div class="comment-meta"><b>${escHtml(c.nickname)}</b>${timeAgo(c.time)}</div>${escHtml(c.text)}</div>`).join('')
+      : '<div class="comment-empty">첫 응원을 남겨보세요 🙌</div>';
+  } catch {
+    list.innerHTML = '<div class="comment-empty">댓글을 불러오지 못했어요</div>';
+  }
+}
+async function postComment() {
+  const input = document.getElementById('commentInput');
+  const msg = document.getElementById('commentMsg');
+  const btn = document.getElementById('commentBtn');
+  const text = input.value.trim();
+  msg.textContent = '';
+  if (!text) return;
+  const last = Number(localStorage.getItem('commentLast') || 0);
+  if (Date.now() - last < COMMENT_COOLDOWN_MS) { msg.textContent = '잠시 후 다시 남겨주세요 (20초 간격)'; return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify({
+      action:'comment', nickname: userNick, googleId: userInfo.id, text: text.slice(0, 100)
+    }) });
+    const d = await r.json();
+    if (d.status !== 'ok') throw new Error(d.message || 'fail');
+    localStorage.setItem('commentLast', String(Date.now()));
+    input.value = '';
+    await loadComments();
+  } catch {
+    msg.textContent = '등록에 실패했어요. 잠시 후 다시 시도해주세요';
+  }
+  btn.disabled = false;
+}
+
 function init() {
+  showCheer();
+  document.getElementById('commentInput').addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
   buildExamGrid();
   buildRankFilter();
 
@@ -924,6 +1018,7 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
+  if (id === 'screen-select') loadComments();
 }
 
 // 코드 문법 강조(VS 다크 테마). 라이브러리를 못 불러오면 일반 텍스트로 보여준다.
