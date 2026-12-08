@@ -618,7 +618,7 @@ async function postComment() {
   btn.disabled = true;
   try {
     const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify({
-      action:'comment', nickname: userNick, googleId: userInfo.id, text: text.slice(0, 100)
+      action:'comment', nickname: userNick, email: userInfo.email, text: text.slice(0, 100)
     }) });
     const d = await r.json();
     if (d.status !== 'ok') throw new Error(d.message || 'fail');

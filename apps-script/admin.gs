@@ -112,7 +112,7 @@ function doGet(e) {
 }
 
 /* ───────── 메인 화면 댓글 ─────────
- * '댓글' 시트(없으면 자동 생성): 시간 | 닉네임 | 구글ID | 내용 | 숨김
+ * '댓글' 시트(없으면 자동 생성): 시간 | 닉네임 | 이메일 | 내용 | 숨김
  * 부적절한 댓글은 시트에서 '숨김' 열에 아무 값(예: x)을 넣으면 화면에서 사라진다.
  */
 function commentSheet_() {
@@ -120,7 +120,7 @@ function commentSheet_() {
   let sh = ss.getSheetByName('댓글');
   if (!sh) {
     sh = ss.insertSheet('댓글');
-    sh.appendRow(['시간', '닉네임', '구글ID', '내용', '숨김']);
+    sh.appendRow(['시간', '닉네임', '이메일', '내용', '숨김']);
   }
   return sh;
 }
@@ -128,32 +128,32 @@ function commentSheet_() {
 function addComment_(data) {
   const text = String(data.text || '').replace(/\s+/g, ' ').trim().slice(0, 100);
   const nick = String(data.nickname || '').trim().slice(0, 12);
-  const gid  = String(data.googleId || '');
-  if (!text || !nick || !gid) return json_({ status: 'error', message: 'invalid' });
+  const mail = String(data.email || '').trim().toLowerCase().slice(0, 100);
+  if (!text || !nick || !mail) return json_({ status: 'error', message: 'invalid' });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(5000);
   try {
     const sh = commentSheet_();
     const last = sh.getLastRow();
-    // 같은 계정이 20초 안에 또 쓰면 거절 (최근 30행만 확인)
+    // 같은 이메일이 20초 안에 또 쓰면 거절 (최근 30행만 확인)
     if (last > 1) {
       const from = Math.max(2, last - 29);
       const rows = sh.getRange(from, 1, last - from + 1, 3).getValues();
       for (let i = rows.length - 1; i >= 0; i--) {
-        if (String(rows[i][2]) === gid && Date.now() - new Date(rows[i][0]).getTime() < 20000)
+        if (String(rows[i][2]).toLowerCase() === mail && Date.now() - new Date(rows[i][0]).getTime() < 20000)
           return json_({ status: 'error', message: 'too fast' });
       }
     }
     // 수식으로 해석되지 않도록 앞에 ' 를 붙여 저장
-    sh.appendRow([new Date(), nick, gid, "'" + text, '']);
+    sh.appendRow([new Date(), nick, mail, "'" + text, '']);
     return json_({ status: 'ok' });
   } finally {
     lock.releaseLock();
   }
 }
 
-// 최신 50개를 최신순으로. 구글ID·숨김 처리된 행은 내보내지 않는다.
+// 최신 50개를 최신순으로. 이메일·숨김 처리된 행은 내보내지 않는다.
 function listComments_() {
   const values = commentSheet_().getDataRange().getValues();
   const out = [];
