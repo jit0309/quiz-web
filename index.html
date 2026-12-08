@@ -593,42 +593,51 @@ function timeAgo(iso) {
   if (s < 86400) return Math.floor(s / 3600) + '시간 전';
   return Math.floor(s / 86400) + '일 전';
 }
-async function loadComments() {
+let commentsCache = [];
+function renderComments() {
   const list = document.getElementById('commentList');
+  list.innerHTML = commentsCache.length
+    ? commentsCache.map(c => `<div class="comment-item"><div class="comment-meta"><b>${escHtml(c.nickname)}</b>${timeAgo(c.time)}</div>${escHtml(c.text)}</div>`).join('')
+    : '<div class="comment-empty">첫 응원을 남겨보세요 🙌</div>';
+}
+async function loadComments() {
   try {
     const r = await fetch(SHEET_URL + '?action=comments');
     const d = await r.json();
     if (!d || !Array.isArray(d.comments)) throw new Error('not ready');
-    list.innerHTML = d.comments.length
-      ? d.comments.map(c => `<div class="comment-item"><div class="comment-meta"><b>${escHtml(c.nickname)}</b>${timeAgo(c.time)}</div>${escHtml(c.text)}</div>`).join('')
-      : '<div class="comment-empty">첫 응원을 남겨보세요 🙌</div>';
+    commentsCache = d.comments;
+    renderComments();
   } catch {
-    list.innerHTML = '<div class="comment-empty">댓글을 불러오지 못했어요</div>';
+    document.getElementById('commentList').innerHTML = '<div class="comment-empty">댓글을 불러오지 못했어요</div>';
   }
 }
+// 서버 응답(1~3초)을 기다리지 않고 내 댓글을 먼저 보여준 뒤, 실패하면 되돌린다.
 async function postComment() {
   const input = document.getElementById('commentInput');
   const msg = document.getElementById('commentMsg');
-  const btn = document.getElementById('commentBtn');
-  const text = input.value.trim();
+  const text = input.value.trim().slice(0, 100);
   msg.textContent = '';
   if (!text) return;
   const last = Number(localStorage.getItem('commentLast') || 0);
   if (Date.now() - last < COMMENT_COOLDOWN_MS) { msg.textContent = '잠시 후 다시 남겨주세요 (20초 간격)'; return; }
-  btn.disabled = true;
+  localStorage.setItem('commentLast', String(Date.now()));
+  const mine = { nickname: userNick, text, time: new Date().toISOString() };
+  commentsCache = [mine, ...commentsCache];
+  renderComments();
+  input.value = '';
   try {
     const r = await fetch(SHEET_URL, { method:'POST', body: JSON.stringify({
-      action:'comment', nickname: userNick, email: userInfo.email, text: text.slice(0, 100)
+      action:'comment', nickname: userNick, email: userInfo.email, text
     }) });
     const d = await r.json();
     if (d.status !== 'ok') throw new Error(d.message || 'fail');
-    localStorage.setItem('commentLast', String(Date.now()));
-    input.value = '';
-    await loadComments();
   } catch {
+    commentsCache = commentsCache.filter(c => c !== mine);
+    renderComments();
+    localStorage.removeItem('commentLast');
+    input.value = text;
     msg.textContent = '등록에 실패했어요. 잠시 후 다시 시도해주세요';
   }
-  btn.disabled = false;
 }
 
 function init() {
