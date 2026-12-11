@@ -10,16 +10,16 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: #f4f5fa;
       min-height: 100vh;
       padding: 20px 16px 40px;
     }
 
     .container { max-width: 740px; margin: 0 auto; }
 
-    .site-header { text-align: center; padding: 28px 0 20px; color: #fff; }
+    .site-header { text-align: center; padding: 28px 0 20px; color: #2d2a4a; }
     .site-header h1 { font-size: 26px; font-weight: 800; }
-    .site-header p  { font-size: 13px; opacity: .8; margin-top: 5px; }
+    .site-header p  { font-size: 13px; opacity: .65; margin-top: 5px; }
 
     .screen { display: none; }
     .screen.active { display: block; }
@@ -386,6 +386,9 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbysikxCxqtc_gGQoIqB2T
 // 메인 화면 맨 위에 고정으로 보이는 응원 한마디
 const CHEER_MESSAGE = '📣 시험 화이팅하세요!\n준비한 만큼 좋은 결과 있을 거예요 💪';
 
+// 응용데이터분석 탭을 잠시 숨기려면 false. (데이터·시험 목록은 그대로 두고 화면에서만 가린다)
+const ADA_ENABLED = false;
+
 const EXAMS = [
   { id:'2023_1_m', label:'2023-1', sub:'중간고사', emoji:'📝', file:'data/2023_1_m.json' },
   { id:'2023_1_f', label:'2023-1', sub:'기말고사', emoji:'📋', file:'data/2023_1_f.json' },
@@ -655,6 +658,7 @@ async function postComment() {
 }
 
 function init() {
+  if (!ADA_ENABLED) document.querySelectorAll('.subject-tabs').forEach(el => el.style.display = 'none');
   showCheer();
   loadComments();   // 로그인 화면에 있는 동안 미리 받아둔다
   document.getElementById('commentInput').addEventListener('keydown', e => { if (e.key === 'Enter') postComment(); });
