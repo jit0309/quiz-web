@@ -95,11 +95,15 @@
     /* ── 응원 메시지 & 댓글 ── */
     .cheer-banner { margin-bottom:16px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg,#f5f0ff,#eef3ff); color:#5b3a8c; font-size:14px; font-weight:700; text-align:center; line-height:1.5; white-space:pre-line; }
     .comment-box { margin-top:4px; }
-    .side-card { margin-top:16px; }
+    /* 모바일: 응원 패널을 시험 목록 위로, 댓글은 최근 5개만 */
+    #screen-select.active { display:flex; flex-direction:column; }
+    .side-card { order:-1; margin-bottom:16px; }
+    .comment-list .comment-item:nth-child(n+6) { display:none; }
     @media (min-width:960px) {
       .container:has(#screen-select.active) { max-width:1080px; }
       #screen-select.active { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:start; }
-      .side-card { margin-top:0; position:sticky; top:16px; }
+      .side-card { order:0; margin-bottom:0; position:sticky; top:16px; }
+      .comment-list .comment-item:nth-child(n+6) { display:block; }
       .comment-list { max-height:calc(100vh - 300px); }
     }
     .comment-title { font-size:15px; font-weight:800; color:#333; margin-bottom:10px; }
@@ -123,6 +127,8 @@
 
     /* ── 퀴즈 ── */
     .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .quiz-home-btn { border:1px solid #ddd; background:#fff; color:#666; border-radius:20px; padding:4px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+    .quiz-home-btn:hover { background:#f5f0ff; color:#764ba2; border-color:#764ba2; }
     .q-number { font-size: 13px; color: #aaa; font-weight: 600; }
     .q-score  { background: linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:4px 14px; border-radius:20px; font-size:13px; font-weight:700; }
 
@@ -310,6 +316,7 @@
   <div id="screen-quiz" class="screen">
     <div class="card">
       <div class="quiz-header">
+        <button class="quiz-home-btn" onclick="leaveQuiz()">🏠 홈</button>
         <span class="q-number" id="qNumber">문제 1 / ?</span>
         <span class="q-score"  id="qScore">점수: 0</span>
       </div>
@@ -678,6 +685,10 @@ function init() {
   if (saved) {
     try { userInfo = JSON.parse(saved); onLoggedIn(); } catch { localStorage.removeItem('quizUser'); }
   }
+}
+
+function leaveQuiz() {
+  if (confirm('퀴즈를 그만두고 홈으로 갈까요?\n지금까지의 진행은 저장되지 않아요.')) showScreen('screen-select');
 }
 
 /* ═══════════════════ 시험 선택 & 시작 ═══════════════════ */
